@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>长白优选 - 吉林长白山天麻助农直采平台</title>
   <style>
     :root {
@@ -3673,7 +3676,7 @@ body {
   }
 }
 
-/* QQ 浏览器与 Android 本地文件：保持图二的完整手机模型，不使用铺满屏幕的网页模式。 */
+/* 所有手机浏览器：保持图二的完整手机模型，不使用铺满屏幕的网页模式。 */
 html.fixed-mobile-preview .page-wrap {
   padding: 16px;
   place-items: center;
@@ -4041,14 +4044,17 @@ html.fixed-mobile-preview .scanner-layer {
     const viewportRoot = document.documentElement;
     const browserUserAgent = navigator.userAgent || "";
     const isQQBrowser = /MQQBrowser|QQBrowser|TencentTraveler/i.test(browserUserAgent);
+    const isWeChatBrowser = /MicroMessenger/i.test(browserUserAgent);
     const isAndroidBrowser = /Android/i.test(browserUserAgent);
+    const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(browserUserAgent);
     const isLocalFileView = window.location.protocol === "file:";
     const isStandaloneDisplay = window.matchMedia("(display-mode: standalone)").matches
       || window.navigator.standalone === true;
     const useFixedMobilePreview = !isStandaloneDisplay
-      && (isQQBrowser || (isAndroidBrowser && isLocalFileView));
+      && (isMobileDevice || isQQBrowser || isWeChatBrowser);
 
     viewportRoot.classList.toggle("qq-browser", isQQBrowser);
+    viewportRoot.classList.toggle("wechat-browser", isWeChatBrowser);
     viewportRoot.classList.toggle("local-android-file", isAndroidBrowser && isLocalFileView);
     viewportRoot.classList.toggle("fixed-mobile-preview", useFixedMobilePreview);
 
@@ -4073,9 +4079,7 @@ html.fixed-mobile-preview .scanner-layer {
       const viewportHeight = Math.max(1, Math.round(Math.min(...viewportHeights)));
       const useFullscreenLayout = window.matchMedia("(max-width: 768px)").matches
         || window.matchMedia("(max-height: 520px) and (pointer: coarse)").matches;
-      const needsBrowserToolbarGuard = (isQQBrowser || (isAndroidBrowser && isLocalFileView))
-        && useFullscreenLayout
-        && !isStandaloneDisplay;
+      const needsBrowserToolbarGuard = useFixedMobilePreview && !isStandaloneDisplay;
       const toolbarOffset = needsBrowserToolbarGuard
         ? Math.round(Math.min(72, Math.max(52, viewportHeight * 0.09)))
         : 0;
