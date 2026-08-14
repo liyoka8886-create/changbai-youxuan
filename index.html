@@ -1,0 +1,5759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>长白优选 - 吉林长白山天麻助农直采平台</title>
+  <style>
+    :root {
+      --brown: #8B5E3C;
+      --green: #3F8F5B;
+      --blue: #2E5AAC;
+      --red: #D94A38;
+      --cream: #F8F3E7;
+      --light-green: #EAF4E8;
+      --white: #FFFFFF;
+      --ink: #2B2118;
+      --muted: #8A7B6A;
+      --gold: #D6A84F;
+      --line: rgba(139, 94, 60, .16);
+      --shadow: 0 18px 44px rgba(43, 33, 24, .18);
+      --radius: 18px;
+      --phone-w: 430px;
+      --phone-h: 900px;
+      --glass: rgba(255, 255, 255, .64);
+      --glass-strong: rgba(255, 255, 255, .78);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(63, 143, 91, .14), transparent 26%),
+        radial-gradient(circle at 88% 18%, rgba(214, 168, 79, .16), transparent 28%),
+        linear-gradient(135deg, #fbf3de 0%, #e8f4e8 58%, #f7efe3 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      inset: auto 0 0 0;
+      height: 36vh;
+      opacity: .18;
+      background:
+        linear-gradient(145deg, transparent 42%, rgba(46, 90, 172, .45) 43%, transparent 45%) 0 62% / 120px 50px repeat-x,
+        linear-gradient(155deg, transparent 45%, rgba(63, 143, 91, .45) 46%, transparent 48%) 40px 78% / 140px 56px repeat-x;
+    }
+
+    body::after {
+      inset: 5vh auto auto 5vw;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 50% 52%, rgba(139, 94, 60, .18) 0 16%, transparent 17%),
+        radial-gradient(ellipse at 45% 70%, rgba(139, 94, 60, .16) 0 10%, transparent 11%),
+        linear-gradient(35deg, transparent 46%, rgba(139, 94, 60, .16) 47% 51%, transparent 52%);
+      transform: rotate(-18deg);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .page-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    .bg-pattern {
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      right: -70px;
+      top: 42px;
+      opacity: .08;
+      background:
+        linear-gradient(45deg, transparent 45%, var(--blue) 45% 55%, transparent 55%) 0 0 / 34px 34px,
+        linear-gradient(-45deg, transparent 45%, var(--blue) 45% 55%, transparent 55%) 0 0 / 34px 34px;
+      border-radius: 50%;
+    }
+
+    
+.phone-shell {
+  width: 430px;
+  height: 900px;
+  aspect-ratio: 430 / 900;
+  max-width: none;
+  max-height: none;
+  padding: 11px;
+  border-radius: 56px;
+  background:
+    linear-gradient(145deg, #171411, #3a3027 52%, #171411),
+    #1f1a15;
+  box-shadow:
+    0 32px 86px rgba(43, 33, 24, .34),
+    0 8px 22px rgba(43, 33, 24, .18),
+    inset 0 0 0 1px rgba(255, 255, 255, .16);
+  position: relative;
+  overflow: hidden;
+}
+
+
+    .phone-shell::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 18px;
+      width: 118px;
+      height: 34px;
+      border-radius: 999px;
+      background: #090807;
+      transform: translateX(-50%);
+      z-index: 22;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .12),
+        0 4px 18px rgba(0, 0, 0, .34);
+    }
+
+    .app-screen {
+      height: 100%;
+      border-radius: 45px;
+      overflow: hidden;
+      clip-path: inset(0 round 45px);
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+      mask-image: radial-gradient(white, black);
+      background:
+        radial-gradient(circle at 26% -10%, rgba(255, 255, 255, .92), transparent 34%),
+        linear-gradient(180deg, rgba(248, 243, 231, .92), rgba(234, 244, 232, .8) 44%, rgba(248, 243, 231, .95)),
+        #f6f0e4;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+      contain: paint;
+    }
+
+    .app-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(46, 90, 172, .06) 25%, transparent 25%) 0 0 / 28px 28px,
+        linear-gradient(45deg, transparent 72%, rgba(63, 143, 91, .07) 72%) 0 0 / 40px 40px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .status-bar {
+      height: 38px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      flex: 0 0 auto;
+      background: linear-gradient(180deg, rgba(255,255,255,.48), rgba(255,255,255,0));
+      backdrop-filter: blur(18px);
+      z-index: 18;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .signal {
+      width: 18px;
+      height: 12px;
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .signal span {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--ink);
+    }
+
+    .signal span:nth-child(1) { height: 4px; }
+    .signal span:nth-child(2) { height: 6px; }
+    .signal span:nth-child(3) { height: 9px; }
+    .signal span:nth-child(4) { height: 12px; }
+
+    .wifi {
+      width: 17px;
+      height: 12px;
+      position: relative;
+    }
+
+    .wifi::before,
+    .wifi::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 2px solid transparent;
+      border-top-color: var(--ink);
+      border-radius: 50%;
+    }
+
+    .wifi::before {
+      width: 16px;
+      height: 16px;
+      top: 1px;
+    }
+
+    .wifi::after {
+      width: 9px;
+      height: 9px;
+      top: 6px;
+    }
+
+    .battery {
+      width: 22px;
+      height: 11px;
+      border: 1.6px solid var(--ink);
+      border-radius: 3px;
+      position: relative;
+      padding: 1px;
+    }
+
+    .battery::before {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 3px;
+      width: 2px;
+      height: 5px;
+      background: var(--ink);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .battery::after {
+      content: "";
+      display: block;
+      height: 100%;
+      width: 74%;
+      border-radius: 2px;
+      background: var(--green);
+    }
+
+    .top-nav {
+      height: 76px;
+      padding: 8px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 0 0 auto;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.58), rgba(255,255,255,.26));
+      border-bottom: 0;
+      box-shadow: 0 12px 32px rgba(43, 33, 24, .05);
+      backdrop-filter: blur(22px) saturate(1.18);
+      z-index: 17;
+      position: relative;
+    }
+
+    .top-nav::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -24px;
+      height: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .nav-left {
+      min-width: 0;
+    }
+
+    .nav-title {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: 0;
+      line-height: 1.12;
+      font-weight: 950;
+    }
+
+    .nav-sub {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--brown);
+      font-weight: 900;
+      font-size: 14px;
+      max-width: 185px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 0 0 auto;
+    }
+
+    .icon-btn,
+    .round-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .58);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 0 8px 22px rgba(43, 33, 24, .08), inset 0 1px 0 rgba(255,255,255,.7);
+      border: 1px solid rgba(255, 255, 255, .58);
+      backdrop-filter: blur(16px) saturate(1.2);
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+      position: relative;
+    }
+
+    .icon-btn:active,
+    .round-btn:active,
+    .text-btn:active,
+    .primary-btn:active,
+    .ghost-btn:active,
+    .pill-btn:active {
+      transform: scale(.94);
+    }
+
+    .content {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 14px 16px 104px;
+      scroll-behavior: smooth;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .content::-webkit-scrollbar,
+    .modal-box::-webkit-scrollbar,
+    .cart-items::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    .tab-bar {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 68px;
+      padding: 7px;
+      background: rgba(255, 255, 255, .66);
+      backdrop-filter: blur(22px) saturate(1.25);
+      border: 1px solid rgba(255, 255, 255, .62);
+      border-radius: 28px;
+      box-shadow: 0 18px 42px rgba(43, 33, 24, .17), inset 0 1px 0 rgba(255,255,255,.7);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    .tab-item {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      transition: background .24s ease, color .24s ease, transform .24s ease;
+      position: relative;
+    }
+
+    .tab-icon {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(139, 94, 60, .08);
+      font-size: 13px;
+    }
+
+    .tab-item.active {
+      color: var(--green);
+      background: rgba(63, 143, 91, .13);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.48);
+    }
+
+    .tab-item.active .tab-icon {
+      background: var(--green);
+      color: white;
+    }
+
+    .tab-badge,
+    .cart-badge {
+      position: absolute;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--red);
+      color: white;
+      font-size: 10px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      top: 4px;
+      right: 8px;
+      border: 2px solid #fff;
+    }
+
+    .cart-badge {
+      top: -5px;
+      right: -6px;
+    }
+
+    .tab-badge.show,
+    .cart-badge.show {
+      display: flex;
+    }
+
+    .section {
+      margin-bottom: 14px;
+      animation: riseIn .42s ease both;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 4px 2px 10px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .section-title small {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, .66);
+      border-radius: 22px;
+      box-shadow: 0 14px 32px rgba(43, 33, 24, .08), inset 0 1px 0 rgba(255,255,255,.68);
+      backdrop-filter: blur(18px) saturate(1.14);
+      overflow: hidden;
+    }
+
+    .search-pill {
+      height: 44px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.68);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      border: 1px solid rgba(255,255,255,.72);
+      box-shadow: 0 10px 24px rgba(43, 33, 24, .07), inset 0 1px 0 rgba(255,255,255,.78);
+      backdrop-filter: blur(18px) saturate(1.18);
+      width: 100%;
+      text-align: left;
+    }
+
+    .search-pill .glass {
+      width: 17px;
+      height: 17px;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .search-pill .glass::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 2px;
+      background: var(--green);
+      right: -5px;
+      bottom: -2px;
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    .hero-banner {
+      min-height: 198px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(255,255,255,.26), transparent 26%),
+        linear-gradient(135deg, rgba(63, 143, 91, .96), rgba(139, 94, 60, .88)),
+        var(--green);
+      position: relative;
+      padding: 18px 16px;
+      color: white;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(63, 143, 91, .27), inset 0 1px 0 rgba(255,255,255,.26);
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 2px solid rgba(255, 255, 255, .2);
+      border-radius: 19px;
+      background:
+        linear-gradient(45deg, transparent 45%, rgba(46, 90, 172, .38) 45% 55%, transparent 55%) 0 0 / 24px 24px,
+        linear-gradient(-45deg, transparent 45%, rgba(46, 90, 172, .24) 45% 55%, transparent 55%) 0 0 / 24px 24px;
+      opacity: .7;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 196px;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .hero-copy p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      opacity: .88;
+      line-height: 1.5;
+    }
+
+    .badge-shake {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #3b260f;
+      font-size: 12px;
+      font-weight: 900;
+      animation: tinyShake 2.4s ease-in-out infinite;
+      box-shadow: 0 8px 18px rgba(214, 168, 79, .28);
+      margin-bottom: 10px;
+    }
+
+    .primary-btn,
+    .ghost-btn,
+    .text-btn,
+    .pill-btn {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: transform .2s ease, filter .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .primary-btn {
+      color: white;
+      background: linear-gradient(135deg, var(--red), #ef7d43);
+      box-shadow: 0 10px 20px rgba(217, 74, 56, .28);
+    }
+
+    .primary-btn.breathe {
+      animation: breathe 1.9s ease-in-out infinite;
+    }
+
+    .ghost-btn {
+      color: var(--brown);
+      background: rgba(139, 94, 60, .1);
+      border: 1px solid rgba(139, 94, 60, .12);
+    }
+
+    .text-btn {
+      min-height: 30px;
+      padding: 0 8px;
+      color: var(--green);
+      background: transparent;
+    }
+
+    .pill-btn {
+      color: var(--green);
+      background: rgba(63, 143, 91, .12);
+      border: 1px solid rgba(63, 143, 91, .15);
+    }
+
+    .pill-btn.active,
+    .ghost-btn.active {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .cloud {
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .74);
+      filter: blur(.2px);
+      animation: cloudDrift 7s ease-in-out infinite alternate;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .cloud.a {
+      width: 84px;
+      height: 22px;
+      right: 58px;
+      top: 52px;
+    }
+
+    .cloud.a::before { width: 34px; height: 34px; left: 12px; top: -17px; }
+    .cloud.a::after { width: 42px; height: 42px; right: 11px; top: -22px; }
+
+    .cloud.b {
+      width: 68px;
+      height: 18px;
+      right: 10px;
+      top: 120px;
+      animation-delay: .8s;
+      opacity: .65;
+    }
+
+    .cloud.b::before { width: 28px; height: 28px; left: 10px; top: -14px; }
+    .cloud.b::after { width: 32px; height: 32px; right: 8px; top: -16px; }
+
+    .mountain-svg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 92px;
+      opacity: .92;
+      z-index: 1;
+    }
+
+    .tianma-plant {
+      position: absolute;
+      width: 78px;
+      height: 118px;
+      right: 35px;
+      bottom: 13px;
+      z-index: 3;
+      animation: floatPlant 3.2s ease-in-out infinite;
+    }
+
+    .plant-stem {
+      position: absolute;
+      left: 38px;
+      bottom: 22px;
+      width: 8px;
+      height: 70px;
+      border-radius: 999px;
+      background: linear-gradient(#c99a45, #6f8b3d);
+      transform: rotate(-4deg);
+    }
+
+    .plant-leaf {
+      position: absolute;
+      width: 34px;
+      height: 18px;
+      border-radius: 100% 0 100% 0;
+      background: #e4cf6b;
+      transform-origin: right center;
+    }
+
+    .plant-leaf.l1 { left: 4px; top: 29px; transform: rotate(-20deg); }
+    .plant-leaf.l2 { right: 2px; top: 42px; transform: scaleX(-1) rotate(-28deg); }
+    .plant-leaf.l3 { left: 9px; top: 58px; transform: rotate(-12deg); }
+
+    .plant-root {
+      position: absolute;
+      left: 23px;
+      bottom: 0;
+      width: 46px;
+      height: 34px;
+      border-radius: 45% 45% 55% 55%;
+      background: linear-gradient(135deg, #e3c696, #b5814e);
+      box-shadow: inset 0 -8px 0 rgba(139, 94, 60, .18);
+    }
+
+    .plant-root::before,
+    .plant-root::after {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 10px;
+      background: #c99b6c;
+      border-radius: 999px;
+      bottom: -3px;
+    }
+
+    .plant-root::before { left: -12px; transform: rotate(-20deg); }
+    .plant-root::after { right: -14px; transform: rotate(18deg); }
+
+    .farmer-mini {
+      position: absolute;
+      right: 112px;
+      bottom: 29px;
+      width: 50px;
+      height: 68px;
+      z-index: 3;
+    }
+
+    .farmer-hat {
+      width: 48px;
+      height: 17px;
+      background: #d8b15f;
+      border-radius: 100% 100% 24% 24%;
+      position: absolute;
+      left: 0;
+      top: 6px;
+      transform: rotate(-4deg);
+      box-shadow: 0 -9px 0 #c89642;
+    }
+
+    .farmer-face {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #f0b37f;
+      position: absolute;
+      left: 9px;
+      top: 18px;
+      box-shadow: inset 0 -4px 0 rgba(139, 94, 60, .14);
+    }
+
+    .farmer-body {
+      width: 42px;
+      height: 30px;
+      border-radius: 16px 16px 7px 7px;
+      background: var(--blue);
+      position: absolute;
+      left: 4px;
+      bottom: 0;
+    }
+
+    .grid-menu {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .grid-item {
+      min-height: 78px;
+      background: rgba(255, 255, 255, .66);
+      border: 1px solid rgba(255,255,255,.68);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(43, 33, 24, .06), inset 0 1px 0 rgba(255,255,255,.7);
+      backdrop-filter: blur(16px) saturate(1.14);
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .grid-item:active {
+      transform: translateY(2px) scale(.97);
+      background: var(--light-green);
+    }
+
+    .grid-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      color: white;
+      background: linear-gradient(135deg, var(--green), #69aa72);
+      box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .08);
+    }
+
+    .grid-item:nth-child(2n) .grid-icon { background: linear-gradient(135deg, var(--brown), #b98452); }
+    .grid-item:nth-child(3n) .grid-icon { background: linear-gradient(135deg, var(--blue), #5a7ed0); }
+    .grid-item:nth-child(4n) .grid-icon { background: linear-gradient(135deg, var(--red), #e37756); }
+
+    .glass-panel {
+      padding: 14px;
+      border-radius: 26px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.42));
+      border: 1px solid rgba(255,255,255,.68);
+      box-shadow: 0 16px 34px rgba(43, 33, 24, .08), inset 0 1px 0 rgba(255,255,255,.72);
+      backdrop-filter: blur(20px) saturate(1.2);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .quick-action {
+      min-height: 74px;
+      border-radius: 20px;
+      padding: 9px 6px;
+      background: rgba(255, 255, 255, .54);
+      border: 1px solid rgba(255,255,255,.62);
+      color: var(--ink);
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.25;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.68);
+    }
+
+    .quick-symbol {
+      width: 32px;
+      height: 32px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, var(--blue), #6c95e8);
+      box-shadow: 0 8px 16px rgba(46, 90, 172, .18);
+      font-size: 13px;
+    }
+
+    .quick-action:nth-child(2n) .quick-symbol { background: linear-gradient(135deg, var(--green), #7abf83); }
+    .quick-action:nth-child(3n) .quick-symbol { background: linear-gradient(135deg, var(--gold), #efca72); color: #47320c; }
+    .quick-action:nth-child(4n) .quick-symbol { background: linear-gradient(135deg, var(--red), #ec7c62); }
+
+    .ios-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .ios-row {
+      min-height: 54px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.58);
+      border: 1px solid rgba(255,255,255,.64);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--ink);
+      text-align: left;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.72);
+    }
+
+    .ios-row small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 760;
+    }
+
+    .ios-arrow {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(63,143,91,.12);
+      color: var(--green);
+      font-weight: 950;
+      flex: 0 0 auto;
+    }
+
+    .feature-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+    }
+
+    .feature-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .feature-card {
+      min-width: 132px;
+      min-height: 84px;
+      padding: 12px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(255,255,255,.64);
+      color: var(--ink);
+      text-align: left;
+      box-shadow: 0 10px 22px rgba(43, 33, 24, .06), inset 0 1px 0 rgba(255,255,255,.7);
+      backdrop-filter: blur(16px);
+    }
+
+    .feature-card b {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .feature-card small {
+      color: var(--muted);
+      line-height: 1.35;
+      font-weight: 760;
+    }
+
+    .checkin-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 92% 12%, rgba(214,168,79,.28), transparent 30%),
+        linear-gradient(135deg, rgba(255,255,255,.76), rgba(234,244,232,.58));
+      border: 1px solid rgba(255,255,255,.68);
+      box-shadow: 0 14px 30px rgba(43, 33, 24, .08), inset 0 1px 0 rgba(255,255,255,.72);
+      backdrop-filter: blur(18px);
+    }
+
+    .stats-card {
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.72), rgba(234,244,232,.72));
+    }
+
+    .stats-card::after {
+      content: "";
+      position: absolute;
+      left: -12px;
+      right: -12px;
+      bottom: -18px;
+      height: 80px;
+      opacity: .26;
+      background:
+        linear-gradient(150deg, transparent 44%, var(--green) 45%, transparent 46%) 0 34px / 88px 40px repeat-x,
+        linear-gradient(145deg, transparent 44%, var(--brown) 45%, transparent 46%) 28px 45px / 118px 42px repeat-x;
+    }
+
+    .stats-card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      line-height: 1.35;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-item {
+      min-height: 70px;
+      border-radius: 18px;
+      padding: 11px;
+      background: rgba(255, 255, 255, .58);
+      border: 1px solid rgba(255,255,255,.62);
+      backdrop-filter: blur(14px);
+    }
+
+    .stat-number {
+      font-size: 18px;
+      color: var(--green);
+      font-weight: 950;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, .7);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.68);
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(43, 33, 24, .08), inset 0 1px 0 rgba(255,255,255,.72);
+      backdrop-filter: blur(16px) saturate(1.1);
+      transition: transform .22s ease, box-shadow .22s ease;
+      text-align: left;
+      color: var(--ink);
+      padding: 0;
+    }
+
+    .product-card:active {
+      transform: scale(.98);
+      box-shadow: 0 5px 14px rgba(43, 33, 24, .08);
+    }
+
+    .product-art {
+      height: 108px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 24% 22%, rgba(255, 255, 255, .88), transparent 28%),
+        linear-gradient(135deg, #e9f4e8, #fff6df);
+    }
+
+    .product-art.small {
+      width: 82px;
+      height: 82px;
+      border-radius: 16px;
+      flex: 0 0 82px;
+    }
+
+    .product-art::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      right: -12px;
+      bottom: 6px;
+      height: 36px;
+      background:
+        linear-gradient(150deg, transparent 43%, rgba(63, 143, 91, .30) 44%, transparent 46%) 0 9px / 64px 30px repeat-x;
+      opacity: .9;
+      z-index: 0;
+    }
+
+    .product-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,.2), transparent 36%, rgba(255,255,255,.08));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .product-art.small .art-stage {
+      transform: scale(.76);
+      transform-origin: center bottom;
+    }
+
+    .art-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .product-art.art-1 {
+      background:
+        radial-gradient(circle at 24% 22%, rgba(255,255,255,.88), transparent 28%),
+        linear-gradient(135deg, #eef6e8, #fff4da);
+    }
+
+    .product-art.art-2 {
+      background:
+        radial-gradient(circle at 72% 18%, rgba(255,255,255,.64), transparent 24%),
+        linear-gradient(135deg, #edf7ef, #f6edd8);
+    }
+
+    .product-art.art-3 {
+      background:
+        radial-gradient(circle at 24% 22%, rgba(255,255,255,.88), transparent 28%),
+        linear-gradient(135deg, #eef4ff, #fff0dc);
+    }
+
+    .product-art.art-4 {
+      background:
+        radial-gradient(circle at 24% 22%, rgba(255,255,255,.88), transparent 28%),
+        linear-gradient(135deg, #f4efe7, #fff7e1);
+    }
+
+    .product-art.art-5 {
+      background:
+        radial-gradient(circle at 24% 22%, rgba(255,255,255,.88), transparent 28%),
+        linear-gradient(135deg, #eaf2ff, #fff3db);
+    }
+
+    .product-art.art-6 {
+      background:
+        radial-gradient(circle at 72% 20%, rgba(255,255,255,.72), transparent 24%),
+        linear-gradient(135deg, #edf6eb, #fef0d7);
+    }
+
+    .product-art.art-7 {
+      background:
+        radial-gradient(circle at 24% 22%, rgba(255,255,255,.88), transparent 28%),
+        linear-gradient(135deg, #eef1ff, #fff1dd);
+    }
+
+    .product-art.art-8 {
+      background:
+        radial-gradient(circle at 70% 20%, rgba(255,255,255,.68), transparent 24%),
+        linear-gradient(135deg, #eff7f1, #fff5e0);
+    }
+
+    .art-halo {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.38), rgba(255,255,255,0) 70%);
+      right: -4px;
+      top: -8px;
+      opacity: .8;
+    }
+
+    .art-leaf {
+      position: absolute;
+      width: 30px;
+      height: 16px;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, #f2d76e, #8db24f);
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,.08);
+      transform-origin: right center;
+    }
+
+    .art-leaf.l1 { left: 18px; top: 18px; transform: rotate(-18deg); }
+    .art-leaf.l2 { left: 46px; top: 12px; transform: scaleX(-1) rotate(-28deg); }
+    .art-leaf.l3 { right: 18px; top: 18px; transform: rotate(26deg); }
+
+    .slice {
+      position: absolute;
+      width: 38px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 45% 40%, #fff8cf, #e4bf77 70%);
+      border: 2px solid #b98752;
+      box-shadow: 0 3px 0 rgba(139, 94, 60, .16);
+    }
+
+    .slice.s1 { left: 18px; bottom: 21px; transform: rotate(-14deg); }
+    .slice.s2 { left: 38px; bottom: 40px; transform: rotate(17deg); }
+    .slice.s3 { left: 61px; bottom: 22px; transform: rotate(2deg); }
+    .slice.s4 { left: 50px; bottom: 18px; transform: rotate(-6deg); }
+    .slice.s5 { left: 78px; bottom: 36px; transform: rotate(24deg); }
+
+    .stand-pack {
+      position: absolute;
+      right: 20px;
+      bottom: 16px;
+      width: 54px;
+      height: 66px;
+      border-radius: 15px 15px 12px 12px;
+      background: linear-gradient(180deg, #fff2be, #cf9f63);
+      border: 3px solid rgba(139, 94, 60, .26);
+      box-shadow: 0 10px 16px rgba(139, 94, 60, .14);
+    }
+
+    .stand-pack::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 10px;
+      height: 18px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.44);
+    }
+
+    .stand-pack::after {
+      content: "长白优选";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 11px;
+      text-align: center;
+      color: var(--brown);
+      font-size: 10px;
+      font-weight: 950;
+      letter-spacing: .5px;
+    }
+
+    .pack-window {
+      position: absolute;
+      left: 15px;
+      top: 28px;
+      width: 24px;
+      height: 20px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.34);
+      border: 1px solid rgba(255,255,255,.5);
+    }
+
+    .gift-box {
+      position: absolute;
+      right: 17px;
+      bottom: 19px;
+      width: 50px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--brown), #b78355);
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .18);
+    }
+
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      width: 10px;
+      inset: 0 auto 0 20px;
+      background: var(--gold);
+    }
+
+    .gift-box::after {
+      content: "";
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      top: 12px;
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(255,255,255,.35);
+    }
+
+    .gift-box.lid {
+      width: 56px;
+      height: 16px;
+      right: 15px;
+      bottom: 52px;
+      border-radius: 10px;
+      transform: rotate(-8deg);
+    }
+
+    .gift-box.lid::before,
+    .gift-box.lid::after {
+      opacity: .85;
+    }
+
+    .gift-box.tall {
+      width: 52px;
+      height: 60px;
+      right: 22px;
+      bottom: 16px;
+      border-radius: 12px;
+    }
+
+    .gift-box.tall::after {
+      top: 18px;
+    }
+
+    .gift-box.tall.small-stack {
+      width: 42px;
+      height: 46px;
+      right: 74px;
+      bottom: 22px;
+      transform: rotate(-8deg);
+      opacity: .92;
+    }
+
+    .fresh-root {
+      position: absolute;
+      width: 46px;
+      height: 24px;
+      border-radius: 40% 52% 50% 46%;
+      background: linear-gradient(135deg, #f0dab3, #bf8550);
+      box-shadow: inset 0 -5px 0 rgba(139, 94, 60, .16), 0 6px 10px rgba(139,94,60,.08);
+    }
+
+    .fresh-root::before,
+    .fresh-root::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 8px;
+      background: #cf9f68;
+      border-radius: 999px;
+      bottom: -4px;
+    }
+
+    .fresh-root::before { left: -8px; transform: rotate(-24deg); }
+    .fresh-root::after { right: -8px; transform: rotate(18deg); }
+
+    .fresh-root.r1 { left: 16px; bottom: 20px; transform: rotate(-14deg); }
+    .fresh-root.r2 { left: 52px; bottom: 31px; transform: rotate(10deg); }
+    .fresh-root.r3 { left: 78px; bottom: 18px; transform: rotate(6deg); width: 40px; }
+
+    .powder-jar {
+      position: absolute;
+      left: 22px;
+      bottom: 18px;
+      width: 48px;
+      height: 58px;
+      border-radius: 13px 13px 9px 9px;
+      background: linear-gradient(180deg, #f7e2a2, #c58f51);
+      border: 3px solid rgba(139, 94, 60, .34);
+      box-shadow: 0 10px 16px rgba(139,94,60,.1);
+    }
+
+    .powder-jar::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      top: -12px;
+      height: 13px;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--blue);
+    }
+
+    .powder-jar::after {
+      content: "粉";
+      position: absolute;
+      left: 50%;
+      top: 22px;
+      transform: translateX(-50%);
+      color: rgba(43, 33, 24, .72);
+      font-size: 14px;
+      font-weight: 950;
+    }
+
+    .scoop {
+      position: absolute;
+      right: 44px;
+      bottom: 32px;
+      width: 38px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #dfb16f, #c4884e);
+      transform: rotate(-24deg);
+      box-shadow: 0 4px 8px rgba(139,94,60,.1);
+    }
+
+    .scoop::before {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: -5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 38%, #fff0cf, #e5bf80 75%);
+      border: 2px solid rgba(139, 94, 60, .22);
+    }
+
+    .porridge-bowl {
+      position: absolute;
+      right: 18px;
+      bottom: 17px;
+      width: 44px;
+      height: 24px;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(180deg, #fff, #cfdaf4);
+      box-shadow: inset 0 -5px 0 rgba(46, 90, 172, .18);
+    }
+
+    .porridge-bowl::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      top: -7px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f5dd9f;
+    }
+
+    .soup-pot {
+      position: absolute;
+      right: 17px;
+      bottom: 18px;
+      width: 58px;
+      height: 42px;
+      border-radius: 10px 10px 20px 20px;
+      background: linear-gradient(135deg, #2e5aac, #6b8ed8);
+      box-shadow: inset 0 -9px 0 rgba(0,0,0,.12), 0 10px 18px rgba(46,90,172,.12);
+    }
+
+    .soup-pot::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: -8px;
+      height: 13px;
+      border-radius: 50%;
+      background: #f8d99a;
+    }
+
+    .steam {
+      position: absolute;
+      width: 12px;
+      height: 26px;
+      border-radius: 999px;
+      border: 3px solid rgba(255,255,255,.85);
+      border-color: rgba(255,255,255,.78) transparent transparent transparent;
+      opacity: .8;
+    }
+
+    .steam.st1 { right: 52px; bottom: 64px; transform: rotate(-6deg); }
+    .steam.st2 { right: 38px; bottom: 70px; transform: rotate(8deg); height: 22px; }
+    .steam.st3 { right: 24px; bottom: 64px; transform: rotate(12deg); }
+
+    .season-pack {
+      position: absolute;
+      left: 18px;
+      bottom: 20px;
+      width: 34px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fff0ba, #d5a367);
+      border: 2px solid rgba(139,94,60,.24);
+      transform: rotate(-7deg);
+    }
+
+    .season-pack::after {
+      content: "汤";
+      position: absolute;
+      left: 50%;
+      top: 14px;
+      transform: translateX(-50%);
+      color: var(--brown);
+      font-size: 14px;
+      font-weight: 950;
+    }
+
+    .basket-crate {
+      position: absolute;
+      left: 19px;
+      bottom: 18px;
+      width: 78px;
+      height: 42px;
+      border-radius: 10px 10px 18px 18px;
+      background: linear-gradient(135deg, #b57a46, #8d5c34);
+      box-shadow: inset 0 -8px 0 rgba(0,0,0,.08), 0 10px 16px rgba(139,94,60,.12);
+    }
+
+    .basket-crate::before {
+      content: "";
+      position: absolute;
+      inset: 8px 10px auto;
+      height: 3px;
+      background: rgba(255,255,255,.24);
+      box-shadow: 0 8px 0 rgba(255,255,255,.16), 0 16px 0 rgba(255,255,255,.12);
+    }
+
+    .produce {
+      position: absolute;
+      border-radius: 50%;
+      box-shadow: 0 4px 8px rgba(43,33,24,.1);
+    }
+
+    .produce.p1 { width: 20px; height: 20px; left: 28px; bottom: 44px; background: #7abf83; }
+    .produce.p2 { width: 18px; height: 18px; left: 46px; bottom: 48px; background: #f2c35a; }
+    .produce.p3 { width: 24px; height: 16px; left: 62px; bottom: 42px; background: #e69a6b; border-radius: 50% 50% 42% 42%; }
+    .produce.p4 { width: 16px; height: 16px; left: 84px; bottom: 48px; background: #8ab0ea; }
+
+    .group-badge {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      min-width: 46px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.88);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 950;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(43,33,24,.08);
+    }
+
+    .report-card-mini {
+      position: absolute;
+      right: 16px;
+      bottom: 18px;
+      width: 42px;
+      height: 56px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fff, #eef3ff);
+      border: 2px solid rgba(46,90,172,.18);
+      box-shadow: 0 10px 18px rgba(46,90,172,.08);
+    }
+
+    .report-card-mini::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      right: 9px;
+      top: 14px;
+      height: 4px;
+      background: var(--blue);
+      box-shadow: 0 10px 0 rgba(46,90,172,.22), 0 20px 0 rgba(46,90,172,.16);
+    }
+
+    .report-card-mini::after {
+      content: "证";
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 950;
+    }
+
+    .cold-bag {
+      position: absolute;
+      right: 16px;
+      bottom: 18px;
+      width: 56px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #dceafc, #8fb0ee);
+      box-shadow: inset 0 -8px 0 rgba(46,90,172,.18), 0 10px 18px rgba(46,90,172,.12);
+    }
+
+    .cold-bag::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: -9px;
+      height: 14px;
+      border: 3px solid rgba(46,90,172,.54);
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .cold-bag::after {
+      content: "鲜食";
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      transform: translateX(-50%);
+      color: #24508a;
+      font-size: 11px;
+      font-weight: 950;
+    }
+
+    .family-bowl {
+      position: absolute;
+      left: 20px;
+      bottom: 16px;
+      width: 48px;
+      height: 26px;
+      border-radius: 0 0 20px 20px;
+      background: linear-gradient(180deg, #fff, #d8e3fb);
+      box-shadow: inset 0 -6px 0 rgba(46,90,172,.16);
+    }
+
+    .family-bowl::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      top: -7px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f8e3b0;
+    }
+
+    .product-info {
+      padding: 10px;
+    }
+
+    .product-name {
+      margin: 0 0 7px;
+      min-height: 36px;
+      font-size: 14px;
+      line-height: 1.3;
+      font-weight: 950;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      min-height: 20px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(63, 143, 91, .1);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 850;
+      line-height: 16px;
+    }
+
+    .tag.blue { background: rgba(46, 90, 172, .1); color: var(--blue); }
+    .tag.gold { background: rgba(214, 168, 79, .16); color: #916929; }
+    .tag.red { background: rgba(217, 74, 56, .1); color: var(--red); }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .price {
+      color: var(--red);
+      font-size: 18px;
+      font-weight: 950;
+    }
+
+    .old-price {
+      color: #b5a899;
+      font-size: 11px;
+      text-decoration: line-through;
+      margin-left: 4px;
+    }
+
+    .sales {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .product-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .fav-btn,
+    .add-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(139, 94, 60, .1);
+      color: var(--brown);
+      font-weight: 950;
+      transition: transform .22s ease, background .22s ease, color .22s ease;
+    }
+
+    .fav-btn.active {
+      background: rgba(217, 74, 56, .14);
+      color: var(--red);
+      animation: heartPop .35s ease;
+    }
+
+    .add-btn {
+      background: var(--green);
+      color: white;
+    }
+
+    .live-card {
+      padding: 14px;
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(46, 90, 172, .92), rgba(63, 143, 91, .92));
+      color: white;
+      overflow: hidden;
+    }
+
+    .live-visual {
+      height: 118px;
+      border-radius: 18px;
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.2), transparent),
+        linear-gradient(150deg, transparent 45%, rgba(248, 243, 231, .42) 46%, transparent 47%) 0 72px / 72px 34px repeat-x,
+        linear-gradient(180deg, rgba(36, 104, 67, .95), rgba(22, 75, 47, .96));
+      position: relative;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .live-visual .farmer-mini {
+      left: 32px;
+      right: auto;
+      bottom: 18px;
+      transform: scale(1.18);
+    }
+
+    .basket {
+      position: absolute;
+      right: 38px;
+      bottom: 18px;
+      width: 56px;
+      height: 36px;
+      border-radius: 7px 7px 18px 18px;
+      border: 4px solid #c28545;
+      border-top: 0;
+      background: rgba(214, 168, 79, .42);
+    }
+
+    .basket::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: -14px;
+      height: 24px;
+      border: 4px solid #c28545;
+      border-bottom: 0;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .live-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(217, 74, 56, .96);
+      color: white;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 950;
+    }
+
+    .live-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: white;
+      animation: liveBlink 1s ease-in-out infinite;
+    }
+
+    .danmu-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 14px;
+      height: 66px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .danmu {
+      position: absolute;
+      left: 100%;
+      top: var(--top);
+      display: inline-flex;
+      align-items: center;
+      height: 25px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .76);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      animation: danmuMove 7s linear infinite;
+      animation-delay: var(--delay);
+    }
+
+    .classroom-grid {
+      display: grid;
+      gap: 9px;
+    }
+
+    .article-card {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(139, 94, 60, .1);
+      text-align: left;
+    }
+
+    .article-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      flex: 0 0 48px;
+      background:
+        radial-gradient(circle at 42% 42%, #f7dc9c 0 18%, transparent 19%),
+        radial-gradient(circle at 60% 60%, #d49a60 0 15%, transparent 16%),
+        linear-gradient(135deg, var(--green), #9ac672);
+    }
+
+    .article-card h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+    }
+
+    .article-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .chip-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+    }
+
+    .chip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-layout {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .category-list {
+      display: grid;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+    }
+
+    .category-btn {
+      min-height: 42px;
+      padding: 0 8px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .82);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      border: 1px solid rgba(139, 94, 60, .08);
+      transition: background .22s ease, color .22s ease, transform .22s ease;
+    }
+
+    .category-btn.active {
+      background: var(--green);
+      color: white;
+      box-shadow: 0 8px 18px rgba(63, 143, 91, .22);
+    }
+
+    .shop-banner {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      background:
+        linear-gradient(135deg, rgba(139, 94, 60, .92), rgba(214, 168, 79, .84));
+      color: white;
+      border-radius: 18px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .shop-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(45deg, transparent 45%, rgba(46, 90, 172, .24) 45% 55%, transparent 55%) 0 0 / 26px 26px;
+      opacity: .5;
+    }
+
+    .shop-banner > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .shop-banner h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+
+    .shop-banner p {
+      margin: 0;
+      font-size: 12px;
+      opacity: .9;
+      line-height: 1.4;
+    }
+
+    .sort-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .sort-btn {
+      min-height: 34px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .86);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      border: 1px solid rgba(139, 94, 60, .08);
+    }
+
+    .sort-btn.active {
+      background: rgba(63, 143, 91, .12);
+      color: var(--green);
+      border-color: rgba(63, 143, 91, .22);
+    }
+
+    .product-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .shop-product {
+      display: flex;
+      gap: 10px;
+      padding: 9px;
+      background: rgba(255, 255, 255, .92);
+      border-radius: 18px;
+      border: 1px solid rgba(139, 94, 60, .1);
+      box-shadow: 0 8px 20px rgba(43, 33, 24, .06);
+      text-align: left;
+    }
+
+    .shop-product .product-info {
+      padding: 0;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .trace-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 11px;
+    }
+
+    .floating-cart {
+      position: sticky;
+      bottom: 12px;
+      margin-left: auto;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), #66aa70);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 14px 28px rgba(63, 143, 91, .3);
+      z-index: 4;
+    }
+
+    .detail-mode .tab-bar {
+      display: none;
+    }
+
+    .detail-mode .content {
+      padding-bottom: 12px;
+    }
+
+    .carousel {
+      height: 252px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fff;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(43, 33, 24, .08);
+    }
+
+    .slides {
+      display: flex;
+      height: 100%;
+      transition: transform .45s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, #eaf4e8, #fff4d9);
+    }
+
+    .slide.mountain {
+      background:
+        linear-gradient(180deg, rgba(46,90,172,.14), transparent 50%),
+        linear-gradient(150deg, transparent 43%, rgba(63,143,91,.6) 44%, transparent 45%) 0 156px / 86px 42px repeat-x,
+        linear-gradient(180deg, #eff7ef, #d6ead8);
+    }
+
+    .slide.report {
+      background:
+        linear-gradient(135deg, #fff, #eaf4e8);
+      display: grid;
+      place-items: center;
+    }
+
+    .slide .product-art {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+
+    .carousel-badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .carousel-badge span {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(63, 143, 91, .9);
+      color: white;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(43, 33, 24, .24);
+      padding: 0;
+      transition: width .2s ease, background .2s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: var(--green);
+    }
+
+    .detail-info,
+    .detail-card {
+      padding: 14px;
+    }
+
+    .detail-info h1 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+
+    .meta-line {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .coupon-row,
+    .spec-row,
+    .benefit-grid,
+    .tool-grid,
+    .order-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .coupon-row {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .coupon-mini {
+      padding: 9px 6px;
+      border-radius: 14px;
+      background: rgba(217, 74, 56, .08);
+      border: 1px dashed rgba(217, 74, 56, .3);
+      text-align: center;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .coupon-mini button {
+      margin-top: 6px;
+      min-height: 24px;
+      border-radius: 999px;
+      padding: 0 7px;
+      background: var(--red);
+      color: white;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .coupon-mini button.claimed {
+      background: #d0c5b4;
+      color: #fff;
+    }
+
+    .spec-row {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(139, 94, 60, .08);
+      overflow: hidden;
+    }
+
+    .qty-box button {
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      color: var(--brown);
+      font-weight: 950;
+      font-size: 18px;
+    }
+
+    .qty-box span {
+      min-width: 34px;
+      text-align: center;
+      font-weight: 950;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .info-line {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .info-line b {
+      color: var(--brown);
+    }
+
+    .detail-buy-bar {
+      position: sticky;
+      bottom: 0;
+      margin: 12px -2px 0;
+      padding: 9px;
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: 42px 42px 42px 1fr 1fr;
+      gap: 7px;
+      background: rgba(255, 255, 255, .95);
+      border: 1px solid rgba(139, 94, 60, .12);
+      box-shadow: 0 -10px 26px rgba(43, 33, 24, .1);
+      z-index: 8;
+    }
+
+    .detail-buy-bar .primary-btn,
+    .detail-buy-bar .ghost-btn {
+      padding: 0 8px;
+      min-height: 42px;
+      border-radius: 16px;
+    }
+
+    .detail-buy-bar .round-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+    }
+
+    .trace-qr-card {
+      padding: 16px;
+      text-align: center;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(234,244,232,.9));
+    }
+
+    .qr {
+      --cell: 8px;
+      display: grid;
+      grid-template-columns: repeat(9, var(--cell));
+      grid-template-rows: repeat(9, var(--cell));
+      gap: 2px;
+      padding: 8px;
+      border-radius: 12px;
+      background: white;
+      border: 1px solid rgba(43,33,24,.12);
+      width: max-content;
+      margin: 12px auto;
+      box-shadow: 0 8px 18px rgba(43, 33, 24, .08);
+    }
+
+    .qr.large { --cell: 10px; }
+    .qr.tiny { --cell: 5px; padding: 5px; border-radius: 8px; margin: 0; }
+
+    .qr i {
+      width: var(--cell);
+      height: var(--cell);
+      border-radius: 2px;
+      background: #f4eee2;
+    }
+
+    .qr i.on {
+      background: var(--ink);
+    }
+
+    .batch-box {
+      display: grid;
+      gap: 9px;
+    }
+
+    .input {
+      width: 100%;
+      height: 42px;
+      border-radius: 14px;
+      border: 1px solid rgba(139, 94, 60, .16);
+      background: rgba(255, 255, 255, .94);
+      padding: 0 12px;
+      outline: none;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .input:focus {
+      border-color: rgba(63, 143, 91, .55);
+      box-shadow: 0 0 0 3px rgba(63, 143, 91, .12);
+    }
+
+    .map-wrap {
+      height: 192px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 62% 50%, rgba(63,143,91,.16), transparent 36%),
+        linear-gradient(180deg, #e9f4e8, #fff7de);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(139, 94, 60, .12);
+    }
+
+    .terrace-lines {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 18px;
+      height: 90px;
+      background:
+        repeating-radial-gradient(ellipse at 50% 100%, transparent 0 13px, rgba(63,143,91,.24) 14px 15px);
+      opacity: .8;
+    }
+
+    .map-label {
+      position: absolute;
+      left: 18px;
+      top: 16px;
+      color: var(--brown);
+      font-weight: 950;
+    }
+
+    .base-point {
+      position: absolute;
+      left: 218px;
+      top: 84px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 3px solid white;
+      box-shadow: 0 0 0 0 rgba(217, 74, 56, .4);
+      animation: mapPulse 1.6s ease-out infinite;
+    }
+
+    .base-point::after {
+      content: "生态种植基地";
+      position: absolute;
+      left: 18px;
+      top: -6px;
+      min-width: 86px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 9px;
+      align-items: start;
+    }
+
+    .timeline-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: white;
+      font-size: 13px;
+      box-shadow: 0 0 0 5px rgba(63, 143, 91, .12);
+    }
+
+    .report-card {
+      padding: 14px;
+      background:
+        linear-gradient(180deg, white, #f8f3e7);
+      border-radius: 18px;
+      border: 1px solid rgba(46, 90, 172, .16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .report-card::before {
+      content: "合格";
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 56px;
+      height: 56px;
+      border: 3px solid var(--red);
+      color: var(--red);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      transform: rotate(-16deg);
+      opacity: .82;
+    }
+
+    .farmer-story {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .farmer-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 37%, #efb179 0 22%, transparent 23%),
+        linear-gradient(#d6a84f 0 26%, transparent 27%),
+        linear-gradient(135deg, var(--blue), #8aa6e8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .like-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .float-heart {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      color: var(--red);
+      font-weight: 950;
+      pointer-events: none;
+      animation: heartFloat .8s ease forwards;
+    }
+
+    .member-card {
+      padding: 18px;
+      color: white;
+      background:
+        linear-gradient(45deg, transparent 45%, rgba(255,255,255,.18) 45% 55%, transparent 55%) 0 0 / 24px 24px,
+        linear-gradient(135deg, #2E5AAC, #1f3975);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .member-card::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      right: -32px;
+      top: -22px;
+      border: 18px solid rgba(214, 168, 79, .25);
+    }
+
+    .member-card h2 {
+      margin: 0 0 5px;
+      font-size: 21px;
+    }
+
+    .member-card p {
+      margin: 0;
+      opacity: .86;
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    .progress {
+      height: 9px;
+      background: rgba(255,255,255,.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 6px;
+    }
+
+    .progress i {
+      display: block;
+      height: 100%;
+      width: 72%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), #fff0a8);
+    }
+
+    .benefit-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .benefit-item,
+    .order-item,
+    .tool-item {
+      min-height: 70px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(139, 94, 60, .1);
+      display: grid;
+      place-items: center;
+      padding: 9px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      position: relative;
+    }
+
+    .order-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .order-badge {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--red);
+      color: white;
+      font-size: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .tool-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .certificate-card {
+      padding: 16px;
+      background:
+        linear-gradient(135deg, rgba(214,168,79,.24), rgba(255,255,255,.9)),
+        #fff;
+      border: 1px solid rgba(214,168,79,.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .certificate-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 2px solid rgba(214,168,79,.36);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .certificate-card h3 {
+      margin: 0 0 8px;
+      color: var(--brown);
+      font-size: 17px;
+    }
+
+    .modal-layer,
+    .cart-drawer,
+    .scanner-layer {
+      position: absolute;
+      inset: 0;
+      background: rgba(43, 33, 24, .42);
+      backdrop-filter: blur(5px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .24s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-layer.active,
+    .cart-drawer.active,
+    .scanner-layer.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-height: 82%;
+      overflow-y: auto;
+      background: var(--cream);
+      border-radius: 24px;
+      box-shadow: 0 -18px 42px rgba(43, 33, 24, .22);
+      border: 1px solid rgba(255,255,255,.55);
+      transform: translateY(30px);
+      animation: sheetUp .28s ease forwards;
+    }
+
+    .modal-box.center {
+      max-height: 78%;
+      border-radius: 24px;
+      transform: scale(.94);
+      animation: modalPop .24s ease forwards;
+      margin: auto 0;
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 14px 10px;
+      background: rgba(248, 243, 231, .94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(139, 94, 60, .1);
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .modal-body {
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(139, 94, 60, .1);
+      color: var(--brown);
+      font-weight: 950;
+    }
+
+    .cart-panel {
+      width: 100%;
+      max-height: 78%;
+      background: var(--cream);
+      border-radius: 26px 26px 0 0;
+      box-shadow: 0 -18px 42px rgba(43,33,24,.28);
+      transform: translateY(100%);
+      transition: transform .28s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.active .cart-panel {
+      transform: translateY(0);
+    }
+
+    .cart-header,
+    .cart-footer {
+      padding: 14px;
+      background: rgba(255,255,255,.68);
+      border-bottom: 1px solid rgba(139, 94, 60, .1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-footer {
+      border-top: 1px solid rgba(139, 94, 60, .1);
+      border-bottom: 0;
+    }
+
+    .cart-items {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(139, 94, 60, .1);
+    }
+
+    .empty {
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 850;
+      line-height: 1.55;
+    }
+
+    .scanner-layer {
+      align-items: center;
+      padding: 22px;
+    }
+
+    .scanner-box {
+      width: 100%;
+      border-radius: 26px;
+      background: #0d1c15;
+      color: white;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 24px 54px rgba(0,0,0,.34);
+      animation: modalPop .24s ease forwards;
+    }
+
+    .scan-frame {
+      width: 238px;
+      height: 238px;
+      margin: 16px auto;
+      border: 3px solid rgba(101, 214, 125, .9);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(45deg, rgba(255,255,255,.06) 25%, transparent 25%) 0 0 / 18px 18px,
+        rgba(255,255,255,.04);
+    }
+
+    .scan-frame::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: #65d67d;
+      box-shadow: 0 0 18px #65d67d;
+      animation: scanMove 1.1s linear infinite;
+    }
+
+    .scan-frame .qr {
+      opacity: .34;
+      transform: scale(1.35);
+      margin-top: 58px;
+    }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 88px;
+      min-width: 160px;
+      max-width: 310px;
+      transform: translate(-50%, 14px);
+      padding: 11px 14px;
+      border-radius: 999px;
+      color: white;
+      background: rgba(43, 33, 24, .9);
+      font-size: 13px;
+      font-weight: 850;
+      text-align: center;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+      box-shadow: 0 12px 26px rgba(43,33,24,.26);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .fly-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 75;
+    }
+
+    .fly-dot {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 40% 38%, #fff4c2 0 25%, transparent 26%),
+        var(--gold);
+      box-shadow: 0 6px 14px rgba(214, 168, 79, .34);
+      animation: flyCart .62s cubic-bezier(.2,.7,.18,1) forwards;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .mini-card {
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(139, 94, 60, .1);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .mini-card b {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .certificate {
+      background:
+        linear-gradient(45deg, transparent 45%, rgba(46,90,172,.1) 45% 55%, transparent 55%) 0 0 / 24px 24px,
+        #fff8e5;
+      border: 2px solid rgba(214, 168, 79, .54);
+      border-radius: 22px;
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .certificate::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(139,94,60,.22);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .certificate h2 {
+      margin: 0 0 10px;
+      color: var(--brown);
+      font-size: 22px;
+    }
+
+    .certificate p {
+      margin: 8px 0;
+      line-height: 1.55;
+    }
+
+    .seal {
+      width: 74px;
+      height: 74px;
+      margin: 14px auto 2px;
+      border: 4px solid var(--red);
+      border-radius: 50%;
+      color: var(--red);
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      transform: rotate(-14deg);
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cloudDrift {
+      from { transform: translateX(-8px); }
+      to { transform: translateX(14px); }
+    }
+
+    @keyframes floatPlant {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { box-shadow: 0 10px 20px rgba(217, 74, 56, .28); filter: brightness(1); }
+      50% { box-shadow: 0 0 0 7px rgba(217, 74, 56, .14), 0 14px 24px rgba(217, 74, 56, .32); filter: brightness(1.07); }
+    }
+
+    @keyframes tinyShake {
+      0%, 92%, 100% { transform: rotate(0); }
+      94% { transform: rotate(-3deg); }
+      96% { transform: rotate(3deg); }
+      98% { transform: rotate(-2deg); }
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(.8); }
+      70% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes liveBlink {
+      0%, 100% { opacity: .45; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes danmuMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-520px); }
+    }
+
+    @keyframes mapPulse {
+      0% { box-shadow: 0 0 0 0 rgba(217, 74, 56, .42); }
+      80%, 100% { box-shadow: 0 0 0 22px rgba(217, 74, 56, 0); }
+    }
+
+    @keyframes heartFloat {
+      from { opacity: 1; transform: translate(-50%, 0) scale(.8); }
+      to { opacity: 0; transform: translate(-50%, -48px) scale(1.35); }
+    }
+
+    @keyframes sheetUp {
+      to { transform: translateY(0); }
+    }
+
+    @keyframes modalPop {
+      to { transform: scale(1); }
+    }
+
+    @keyframes scanMove {
+      from { top: 0; }
+      to { top: calc(100% - 3px); }
+    }
+
+    @keyframes flyCart {
+      to { transform: translate(var(--tx), var(--ty)) scale(.35); opacity: .2; }
+    }
+
+    /* Responsive layout polish: keep the current visual style, but prevent cramped or overflowing components. */
+    .app-screen,
+    .content,
+    .section,
+    .card,
+    .glass-panel,
+    .hero-banner,
+    .shop-banner,
+    .modal-box,
+    .cart-panel,
+    .scanner-box,
+    .product-card,
+    .shop-product,
+    .detail-buy-bar {
+      max-width: 100%;
+    }
+
+    .section,
+    .card,
+    .glass-panel,
+    .product-card,
+    .shop-product,
+    .modal-box,
+    .cart-panel,
+    .mini-card,
+    .coupon-mini,
+    .detail-card,
+    .detail-info {
+      min-width: 0;
+    }
+
+    .nav-left,
+    .nav-actions,
+    .section-title,
+    .section-title h2,
+    .product-info,
+    .price-line,
+    .product-actions,
+    .meta-line,
+    .live-topline,
+    .shop-banner > div,
+    .cart-item > div,
+    .modal-header h3 {
+      min-width: 0;
+    }
+
+    .section-title h2,
+    .nav-title,
+    .product-name,
+    .shop-banner h3,
+    .live-card h2,
+    .modal-header h3 {
+      overflow-wrap: anywhere;
+    }
+
+    .primary-btn,
+    .ghost-btn,
+    .pill-btn,
+    .sort-btn,
+    .category-btn,
+    .quick-action,
+    .grid-item,
+    .benefit-item,
+    .order-item,
+    .tool-item,
+    .feature-card,
+    .article-card,
+    .ios-row {
+      min-width: 0;
+    }
+
+    .primary-btn,
+    .ghost-btn,
+    .pill-btn {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.18;
+    }
+
+    .text-btn,
+    .chip-scroll .pill-btn,
+    .feature-strip .feature-card,
+    .tab-item {
+      white-space: nowrap;
+    }
+
+    .chip-scroll,
+    .feature-strip {
+      max-width: 100%;
+      overscroll-behavior-inline: contain;
+    }
+
+    .product-grid,
+    .quick-actions,
+    .grid-menu,
+    .stats-grid,
+    .coupon-row,
+    .spec-row,
+    .benefit-grid,
+    .order-grid,
+    .tool-grid,
+    .two-col,
+    .category-layout,
+    .sort-bar {
+      min-width: 0;
+    }
+
+    .shop-product {
+      align-items: stretch;
+    }
+
+    .shop-product .product-info {
+      overflow: hidden;
+    }
+
+    .tag-row {
+      min-width: 0;
+    }
+
+    .tag {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .price-line,
+    .product-actions,
+    .live-topline,
+    .cart-footer {
+      flex-wrap: wrap;
+    }
+
+    .cart-footer > div:last-child {
+      min-width: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .detail-buy-bar {
+      grid-template-columns: 42px 42px 42px minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .detail-buy-bar .primary-btn,
+    .detail-buy-bar .ghost-btn {
+      min-width: 0;
+      white-space: normal;
+    }
+
+    .modal-layer,
+    .cart-drawer,
+    .scanner-layer {
+      overflow: hidden;
+    }
+
+    .modal-box,
+    .cart-panel,
+    .scanner-box {
+      width: min(100%, 396px);
+    }
+
+    .scan-frame {
+      max-width: calc(100vw - 92px);
+      max-height: calc(100vw - 92px);
+    }
+
+    @supports (height: 100svh) {
+      .phone-shell {
+        height: min(var(--phone-h), calc(100svh - 32px));
+      }
+    }
+
+    @media (max-height: 760px) {
+      .content {
+        padding-bottom: 92px;
+      }
+
+      .tab-bar {
+        height: 62px;
+        bottom: 8px;
+      }
+
+      .tab-icon {
+        width: 23px;
+        height: 23px;
+      }
+
+      .hero-banner {
+        min-height: 176px;
+      }
+
+      .carousel {
+        height: 220px;
+      }
+
+      .modal-box,
+      .cart-panel {
+        max-height: 86%;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .page-wrap {
+        padding: 0;
+      }
+
+      .phone-shell {
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        border-radius: 0;
+        padding: 0;
+      }
+
+      @supports (height: 100svh) {
+        .phone-shell {
+          height: 100svh;
+        }
+      }
+
+      .phone-shell::before {
+        display: none;
+      }
+
+      .app-screen {
+        border-radius: 0;
+        clip-path: none;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .tab-bar {
+        left: max(10px, env(safe-area-inset-left));
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+      }
+
+      .content {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .status-bar {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .top-nav {
+        padding-left: 12px;
+        padding-right: 12px;
+        gap: 7px;
+      }
+
+      .nav-title {
+        font-size: 19px;
+      }
+
+      .nav-sub,
+      .location-pill {
+        max-width: 175px;
+      }
+
+      .nav-actions {
+        gap: 5px;
+      }
+
+      .icon-btn,
+      .round-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      .content {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .hero-banner {
+        padding: 16px 14px;
+      }
+
+      .hero-copy {
+        max-width: 174px;
+      }
+
+      .hero-copy h1 {
+        font-size: 23px;
+      }
+
+      .grid-menu,
+      .quick-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .quick-action,
+      .grid-item {
+        min-height: 66px;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .category-layout {
+        grid-template-columns: 74px minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      .category-btn {
+        min-height: 38px;
+        padding: 0 6px;
+        font-size: 11px;
+      }
+
+      .shop-banner {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+
+      .shop-banner .primary-btn {
+        justify-self: start;
+      }
+
+      .sort-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .coupon-row,
+      .spec-row,
+      .benefit-grid,
+      .tool-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .order-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-buy-bar {
+        grid-template-columns: repeat(3, 42px) 1fr;
+        grid-auto-rows: 42px;
+        align-items: stretch;
+      }
+
+      .detail-buy-bar .ghost-btn {
+        grid-column: 1 / span 2;
+      }
+
+      .detail-buy-bar .primary-btn {
+        grid-column: 3 / span 2;
+      }
+
+      .cart-footer {
+        align-items: stretch;
+      }
+
+      .cart-footer > div:first-child {
+        flex: 1 1 100%;
+      }
+
+      .cart-footer > div:last-child {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cart-footer .ghost-btn,
+      .cart-footer .primary-btn {
+        width: 100%;
+      }
+
+      .scanner-box {
+        padding: 16px 12px;
+      }
+
+      .scan-frame {
+        width: min(238px, calc(100vw - 92px));
+        height: min(238px, calc(100vw - 92px));
+      }
+
+      .farmer-story {
+        grid-template-columns: 60px minmax(0, 1fr);
+      }
+
+      .farmer-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 20px;
+      }
+
+      .info-line {
+        grid-template-columns: 72px minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 350px) {
+      .status-bar {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .top-nav {
+        height: auto;
+        min-height: 72px;
+        align-items: flex-start;
+      }
+
+      .nav-actions {
+        max-width: 78px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav-title {
+        font-size: 18px;
+      }
+
+      .nav-sub,
+      .location-pill {
+        max-width: 150px;
+        font-size: 11px;
+      }
+
+      .tab-bar {
+        left: 8px;
+        right: 8px;
+        gap: 2px;
+        padding: 6px;
+      }
+
+      .tab-item {
+        font-size: 10px;
+      }
+
+      .tab-icon {
+        width: 22px;
+        height: 22px;
+      }
+
+      .content {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .hero-copy {
+        max-width: 155px;
+      }
+
+      .hero-copy h1 {
+        font-size: 21px;
+      }
+
+      .product-art {
+        height: 100px;
+      }
+
+      .shop-product {
+        gap: 8px;
+        padding: 8px;
+      }
+
+      .product-art.small {
+        width: 72px;
+        height: 72px;
+        flex-basis: 72px;
+      }
+
+      .sort-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .category-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .category-list {
+        position: static;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .category-btn {
+        min-height: 34px;
+      }
+
+      .coupon-row,
+      .spec-row,
+      .benefit-grid,
+      .order-grid,
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-buy-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .detail-buy-bar .round-btn {
+        width: 100%;
+      }
+
+      .detail-buy-bar .ghost-btn,
+      .detail-buy-bar .primary-btn {
+        grid-column: span 3;
+      }
+
+      .modal-body,
+      .cart-items {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+    }
+
+
+    /* Final text-fit fix: prevent service/guide cards from squeezing text into one hidden line. */
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      overflow: visible;
+      padding: 2px 0 4px;
+    }
+
+    .feature-strip .feature-card,
+    .feature-card {
+      min-width: 0 !important;
+      width: 100%;
+      min-height: 96px;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      white-space: normal !important;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .feature-card b,
+    .feature-card small,
+    .quick-action span,
+    .grid-item span,
+    .benefit-item,
+    .order-item,
+    .tool-item,
+    .coupon-mini,
+    .mini-card {
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    .feature-card b {
+      display: block;
+      margin-bottom: 0;
+      line-height: 1.25;
+    }
+
+    .feature-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.38;
+      font-weight: 760;
+    }
+
+    .quick-action {
+      overflow: hidden;
+    }
+
+    .quick-action span:last-child,
+    .grid-item span:last-child {
+      display: block;
+      line-height: 1.28;
+      text-align: center;
+      white-space: normal;
+    }
+
+    .section-title small {
+      max-width: 48%;
+      text-align: right;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 390px) {
+      .feature-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .feature-strip .feature-card,
+      .feature-card {
+        min-height: 92px;
+        padding: 11px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .feature-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-strip .feature-card,
+      .feature-card {
+        min-height: 78px;
+      }
+    }
+  </style>
+
+<style>
+/*
+  Viewport fitting strategy:
+  - Phones and narrow windows use the whole available viewport.
+  - Larger screens keep the 430 × 900 design canvas and scale its real layout box,
+    so the frame can never be cropped by a short or narrow browser window.
+*/
+:root {
+  --device-scale: 1;
+  --app-height: 100vh;
+  --browser-toolbar-offset: 0px;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.page-wrap {
+  width: 100%;
+  height: var(--app-height);
+  min-height: var(--app-height);
+  padding: clamp(12px, 2.4vw, 24px);
+  overflow: hidden;
+}
+
+.device-stage {
+  width: 430px;
+  height: 900px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.phone-shell {
+  width: 430px;
+  height: 900px;
+  max-width: none;
+  max-height: none;
+  transform: scale(var(--device-scale));
+  transform-origin: left top;
+}
+
+@media (max-width: 768px), (max-height: 520px) and (pointer: coarse) {
+  .page-wrap {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .device-stage {
+    width: 100%;
+    height: 100%;
+  }
+
+  .phone-shell {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    aspect-ratio: auto;
+    padding: 0;
+    border-radius: 0;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .phone-shell::before {
+    display: none;
+  }
+
+  .app-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    clip-path: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .status-bar {
+    display: none;
+  }
+
+  .top-nav {
+    height: calc(76px + env(safe-area-inset-top));
+    padding-top: calc(8px + env(safe-area-inset-top));
+    padding-left: max(12px, calc(env(safe-area-inset-left) + 10px));
+    padding-right: max(12px, calc(env(safe-area-inset-right) + 10px));
+  }
+
+  .content {
+    padding-left: max(10px, calc(env(safe-area-inset-left) + 10px));
+    padding-right: max(10px, calc(env(safe-area-inset-right) + 10px));
+    padding-bottom: calc(104px + var(--browser-toolbar-offset));
+    padding-bottom: calc(104px + var(--browser-toolbar-offset) + env(safe-area-inset-bottom));
+  }
+
+  .tab-bar {
+    left: max(8px, calc(env(safe-area-inset-left) + 8px));
+    right: max(8px, calc(env(safe-area-inset-right) + 8px));
+    bottom: calc(8px + var(--browser-toolbar-offset));
+    bottom: calc(8px + var(--browser-toolbar-offset) + env(safe-area-inset-bottom));
+  }
+
+  .modal-layer,
+  .cart-drawer,
+  .scanner-layer {
+    padding-left: max(12px, calc(env(safe-area-inset-left) + 10px));
+    padding-right: max(12px, calc(env(safe-area-inset-right) + 10px));
+    padding-bottom: calc(12px + var(--browser-toolbar-offset));
+    padding-bottom: calc(12px + var(--browser-toolbar-offset) + env(safe-area-inset-bottom));
+  }
+
+  .detail-mode .content {
+    padding-bottom: calc(16px + var(--browser-toolbar-offset));
+    padding-bottom: calc(16px + var(--browser-toolbar-offset) + env(safe-area-inset-bottom));
+  }
+
+  .detail-buy-bar {
+    bottom: var(--browser-toolbar-offset);
+  }
+
+  .toast {
+    bottom: calc(88px + var(--browser-toolbar-offset));
+    bottom: calc(88px + var(--browser-toolbar-offset) + env(safe-area-inset-bottom));
+  }
+}
+
+/* QQ 浏览器与 Android 本地文件：保持图二的完整手机模型，不使用铺满屏幕的网页模式。 */
+html.fixed-mobile-preview .page-wrap {
+  padding: 16px;
+  place-items: center;
+}
+
+html.fixed-mobile-preview .phone-shell {
+  width: 430px;
+  height: 900px;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 430 / 900;
+  padding: 11px;
+  border-radius: 56px;
+  transform: scale(var(--device-scale));
+  transform-origin: left top;
+  box-shadow:
+    0 32px 86px rgba(43, 33, 24, .34),
+    0 8px 22px rgba(43, 33, 24, .18),
+    inset 0 0 0 1px rgba(255, 255, 255, .16);
+}
+
+html.fixed-mobile-preview .phone-shell::before {
+  display: block;
+}
+
+html.fixed-mobile-preview .app-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 45px;
+  clip-path: inset(0 round 45px);
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+}
+
+html.fixed-mobile-preview .status-bar {
+  display: flex;
+  height: 38px;
+  padding: 12px 24px 0;
+}
+
+html.fixed-mobile-preview .top-nav {
+  height: 76px;
+  min-height: 76px;
+  padding: 8px 16px 10px;
+  align-items: center;
+  gap: 10px;
+}
+
+html.fixed-mobile-preview .nav-actions {
+  max-width: none;
+  flex-wrap: nowrap;
+}
+
+html.fixed-mobile-preview .nav-title {
+  font-size: 21px;
+}
+
+html.fixed-mobile-preview .nav-sub,
+html.fixed-mobile-preview .location-pill {
+  max-width: 185px;
+}
+
+html.fixed-mobile-preview .content {
+  padding: 14px 16px 104px;
+}
+
+html.fixed-mobile-preview .tab-bar {
+  display: grid;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  height: 68px;
+  padding: 7px;
+  gap: 5px;
+}
+
+html.fixed-mobile-preview .tab-item {
+  font-size: 11px;
+}
+
+html.fixed-mobile-preview .tab-icon {
+  width: 25px;
+  height: 25px;
+}
+
+html.fixed-mobile-preview .hero-banner {
+  min-height: 198px;
+  padding: 18px 16px;
+}
+
+html.fixed-mobile-preview .hero-copy {
+  max-width: 196px;
+}
+
+html.fixed-mobile-preview .hero-copy h1 {
+  font-size: 25px;
+}
+
+html.fixed-mobile-preview .carousel {
+  height: 252px;
+}
+
+html.fixed-mobile-preview .grid-menu,
+html.fixed-mobile-preview .quick-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+html.fixed-mobile-preview .quick-action {
+  min-height: 74px;
+}
+
+html.fixed-mobile-preview .grid-item {
+  min-height: 78px;
+}
+
+html.fixed-mobile-preview .product-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html.fixed-mobile-preview .stats-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+html.fixed-mobile-preview .category-layout {
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 10px;
+}
+
+html.fixed-mobile-preview .category-list {
+  position: sticky;
+  grid-template-columns: 1fr;
+}
+
+html.fixed-mobile-preview .coupon-row,
+html.fixed-mobile-preview .spec-row,
+html.fixed-mobile-preview .benefit-grid,
+html.fixed-mobile-preview .tool-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+html.fixed-mobile-preview .order-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+html.fixed-mobile-preview .sort-bar {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+html.fixed-mobile-preview .two-col,
+html.fixed-mobile-preview .feature-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html.fixed-mobile-preview .detail-mode .content {
+  padding-bottom: 12px;
+}
+
+html.fixed-mobile-preview .detail-buy-bar {
+  bottom: 0;
+}
+
+html.fixed-mobile-preview .toast {
+  bottom: 88px;
+}
+
+html.fixed-mobile-preview .modal-layer,
+html.fixed-mobile-preview .cart-drawer,
+html.fixed-mobile-preview .scanner-layer {
+  padding: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="page-wrap">
+    <div class="device-stage">
+      <main class="phone-shell" aria-label="长白优选手机 App 原型">
+        <div class="app-screen" id="app">
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons" aria-hidden="true">
+              <span class="signal"><span></span><span></span><span></span><span></span></span>
+              <span class="wifi"></span>
+              <span class="battery"></span>
+            </div>
+          </div>
+          <header class="top-nav" id="topNav"></header>
+          <section class="content" id="view" aria-live="polite"></section>
+          <nav class="tab-bar" id="tabBar" aria-label="底部导航"></nav>
+          <div class="modal-layer" id="modalLayer"></div>
+          <div class="cart-drawer" id="cartDrawer"></div>
+          <div class="scanner-layer" id="scannerLayer"></div>
+          <div class="toast" id="toast"></div>
+          <div class="fly-layer" id="flyLayer"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // 长白优选单页 App 原型：所有状态都保存在这里，界面通过 render 系列函数刷新。
+    const products = [
+      {
+        id: 1,
+        name: "长白山干天麻 250g",
+        price: 128,
+        oldPrice: 168,
+        tags: ["精选切片", "煲汤泡水", "长白山原产"],
+        sales: "已售 2.3万",
+        rating: "4.9",
+        category: "干天麻",
+        desc: "低温烘干，切片完整，适合日常食养搭配。",
+        traceCode: "CBSTM-2026-0918"
+      },
+      {
+        id: 2,
+        name: "鲜天麻礼盒 1kg",
+        price: 99,
+        oldPrice: 139,
+        tags: ["产地冷链", "新鲜到家", "助农直采"],
+        sales: "已售 1.8万",
+        rating: "4.8",
+        category: "鲜天麻",
+        desc: "基地采收后分拣冷链发出，适合家庭煲汤与送礼。",
+        traceCode: "CBSTM-2026-0920"
+      },
+      {
+        id: 3,
+        name: "天麻粉 120g",
+        price: 69,
+        oldPrice: 89,
+        tags: ["细腻易冲泡", "早餐搭配", "一物一码"],
+        sales: "已售 8,326",
+        rating: "4.9",
+        category: "天麻粉",
+        desc: "粉质细腻，便于早餐、羹汤、茶饮等日常搭配。",
+        traceCode: "CBSTM-2026-0921"
+      },
+      {
+        id: 4,
+        name: "天麻切片礼盒 500g",
+        price: 188,
+        oldPrice: 238,
+        tags: ["礼盒包装", "切片完整", "安心溯源"],
+        sales: "已售 9,210",
+        rating: "4.9",
+        category: "天麻切片",
+        desc: "精选长白山天麻切片，礼盒包装，适合长辈关怀。",
+        traceCode: "CBSTM-2026-0922"
+      },
+      {
+        id: 5,
+        name: "天麻鸡汤料包",
+        price: 49,
+        oldPrice: 69,
+        tags: ["家庭食养", "懒人汤包", "适合送礼"],
+        sales: "已售 6,512",
+        rating: "4.7",
+        category: "天麻汤包",
+        desc: "天麻切片搭配山地食材，周末煲汤更省心。",
+        traceCode: "CBSTM-2026-0923"
+      },
+      {
+        id: 6,
+        name: "长白山农特组合",
+        price: 89,
+        oldPrice: 119,
+        tags: ["山地好物", "农特组合", "产地直发"],
+        sales: "已售 5,960",
+        rating: "4.8",
+        category: "农特组合",
+        desc: "天麻搭配长白山农特产品，一箱带回东北山野风味。",
+        traceCode: "CBSTM-2026-0924"
+      },
+      {
+        id: 7,
+        name: "企业团购礼盒",
+        price: 299,
+        oldPrice: 369,
+        tags: ["企业采购", "批量定制", "助农礼赠"],
+        sales: "已售 3,180",
+        rating: "4.9",
+        category: "企业团购",
+        desc: "支持企业团购、节礼定制与助农证书随单生成。",
+        traceCode: "CBSTM-2026-0925"
+      },
+      {
+        id: 8,
+        name: "鲜食天麻家庭装",
+        price: 139,
+        oldPrice: 179,
+        tags: ["家庭囤货", "新鲜切配", "冷链到家"],
+        sales: "已售 4,672",
+        rating: "4.8",
+        category: "鲜天麻",
+        desc: "适合一周家庭食养计划，基地冷链直发。",
+        traceCode: "CBSTM-2026-0926"
+      }
+    ];
+
+    const tabConfig = [
+      { id: "home", label: "首页", icon: "⌂" },
+      { id: "shop", label: "商城", icon: "篓" },
+      { id: "trace", label: "溯源", icon: "码" },
+      { id: "live", label: "直播", icon: "播" },
+      { id: "mine", label: "我的", icon: "我" }
+    ];
+
+    const categories = ["鲜天麻", "干天麻", "天麻切片", "天麻粉", "天麻礼盒", "天麻汤包", "农特组合", "企业团购"];
+    const scenes = ["煲汤", "泡水", "送礼", "长辈关怀", "家庭囤货", "企业采购"];
+    const sorts = ["综合", "销量", "价格", "好评", "可溯源"];
+    const liveFilters = ["基地直播", "食谱直播", "秒杀直播", "专家讲堂", "农户连线"];
+
+    const state = {
+      currentTab: "home",
+      currentCategory: "鲜天麻",
+      currentSort: "综合",
+      priceAsc: true,
+      currentScene: "煲汤",
+      shopFilter: "",
+      mode: "tab",
+      previousTab: "home",
+      currentProductId: 1,
+      cart: [],
+      favorites: {},
+      coupons: {},
+      detailSlide: 0,
+      selectedSpec: "250g 袋装",
+      detailQty: 1,
+      farmerLikes: 328,
+      liveCountdown: (15 * 60) + 32,
+      memberPoints: 8560,
+      traceInput: "",
+      selectedLiveFilter: "基地直播",
+      signedIn: false,
+      reminderOn: false,
+      logisticsSub: false,
+      invoiceCount: 0,
+      statsAnimated: false,
+      checkoutItems: [],
+      checkoutSource: "cart"
+    };
+
+    const app = document.getElementById("app");
+    const topNav = document.getElementById("topNav");
+    const view = document.getElementById("view");
+    const tabBar = document.getElementById("tabBar");
+    const modalLayer = document.getElementById("modalLayer");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const scannerLayer = document.getElementById("scannerLayer");
+    const toast = document.getElementById("toast");
+    const deviceStage = document.querySelector(".device-stage");
+    const viewportRoot = document.documentElement;
+    const browserUserAgent = navigator.userAgent || "";
+    const isQQBrowser = /MQQBrowser|QQBrowser|TencentTraveler/i.test(browserUserAgent);
+    const isAndroidBrowser = /Android/i.test(browserUserAgent);
+    const isLocalFileView = window.location.protocol === "file:";
+    const isStandaloneDisplay = window.matchMedia("(display-mode: standalone)").matches
+      || window.navigator.standalone === true;
+    const useFixedMobilePreview = !isStandaloneDisplay
+      && (isQQBrowser || (isAndroidBrowser && isLocalFileView));
+
+    viewportRoot.classList.toggle("qq-browser", isQQBrowser);
+    viewportRoot.classList.toggle("local-android-file", isAndroidBrowser && isLocalFileView);
+    viewportRoot.classList.toggle("fixed-mobile-preview", useFixedMobilePreview);
+
+    // Fit the complete interface to the actually visible browser viewport.
+    // visualViewport also reacts to mobile browser bars, rotation, zoom and keyboards.
+    let viewportFitFrame = 0;
+
+    function fitInterfaceToViewport() {
+      const visualViewport = window.visualViewport;
+      const validViewportValues = values => values.filter(value => Number.isFinite(value) && value > 0);
+      const viewportWidths = validViewportValues([
+        visualViewport?.width,
+        document.documentElement.clientWidth,
+        window.innerWidth
+      ]);
+      const viewportHeights = validViewportValues([
+        visualViewport?.height,
+        document.documentElement.clientHeight,
+        window.innerHeight
+      ]);
+      const viewportWidth = Math.max(1, Math.round(Math.min(...viewportWidths)));
+      const viewportHeight = Math.max(1, Math.round(Math.min(...viewportHeights)));
+      const useFullscreenLayout = window.matchMedia("(max-width: 768px)").matches
+        || window.matchMedia("(max-height: 520px) and (pointer: coarse)").matches;
+      const needsBrowserToolbarGuard = (isQQBrowser || (isAndroidBrowser && isLocalFileView))
+        && useFullscreenLayout
+        && !isStandaloneDisplay;
+      const toolbarOffset = needsBrowserToolbarGuard
+        ? Math.round(Math.min(72, Math.max(52, viewportHeight * 0.09)))
+        : 0;
+      const fittedViewportHeight = useFixedMobilePreview
+        ? Math.max(1, viewportHeight - toolbarOffset)
+        : viewportHeight;
+
+      viewportRoot.style.setProperty("--app-height", `${fittedViewportHeight}px`);
+      viewportRoot.style.setProperty(
+        "--browser-toolbar-offset",
+        `${useFixedMobilePreview ? 0 : toolbarOffset}px`
+      );
+
+      if (useFixedMobilePreview) {
+        const targetWidth = viewportWidth * 0.72;
+        const availableHeight = Math.max(1, (fittedViewportHeight - 32) * 0.84);
+        const scale = Math.max(0.1, Math.min(0.82, targetWidth / 430, availableHeight / 900));
+
+        viewportRoot.style.setProperty("--device-scale", scale.toFixed(5));
+        deviceStage.style.width = `${Math.floor(430 * scale)}px`;
+        deviceStage.style.height = `${Math.floor(900 * scale)}px`;
+        return;
+      }
+
+      if (useFullscreenLayout) {
+        viewportRoot.style.setProperty("--device-scale", "1");
+        deviceStage.style.width = "100%";
+        deviceStage.style.height = "100%";
+        return;
+      }
+
+      const outerPadding = Math.min(24, Math.max(12, viewportWidth * 0.024));
+      const availableWidth = Math.max(1, viewportWidth - (outerPadding * 2));
+      const availableHeight = Math.max(1, viewportHeight - (outerPadding * 2));
+      const scale = Math.max(0.1, Math.min(1, availableWidth / 430, availableHeight / 900));
+
+      viewportRoot.style.setProperty("--device-scale", scale.toFixed(5));
+      deviceStage.style.width = `${Math.floor(430 * scale)}px`;
+      deviceStage.style.height = `${Math.floor(900 * scale)}px`;
+    }
+
+    function scheduleViewportFit() {
+      cancelAnimationFrame(viewportFitFrame);
+      viewportFitFrame = requestAnimationFrame(fitInterfaceToViewport);
+    }
+
+    fitInterfaceToViewport();
+    window.addEventListener("resize", scheduleViewportFit, { passive: true });
+    window.addEventListener("orientationchange", scheduleViewportFit, { passive: true });
+    window.visualViewport?.addEventListener("resize", scheduleViewportFit, { passive: true });
+    const flyLayer = document.getElementById("flyLayer");
+
+    let toastTimer = null;
+    let carouselTimer = null;
+
+    function money(value) {
+      return "¥" + value;
+    }
+
+    function cartCount() {
+      return state.cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function cartTotal() {
+      return state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function productById(id) {
+      return products.find(item => item.id === Number(id)) || products[0];
+    }
+
+    function formatNumber(value) {
+      return Number(value).toLocaleString("zh-CN");
+    }
+
+    function formatCountdown(seconds) {
+      const s = Math.max(0, seconds);
+      const h = String(Math.floor(s / 3600)).padStart(2, "0");
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const sec = String(s % 60).padStart(2, "0");
+      return `${h}:${m}:${sec}`;
+    }
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add("show");
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function qrMarkup(size = "") {
+      const on = new Set([0,1,2,6,7,8,9,11,15,17,18,19,20,24,25,26,28,31,33,36,37,40,42,45,47,49,52,54,55,56,60,61,62,63,65,69,71,72,73,74,78,79,80]);
+      let cells = "";
+      for (let i = 0; i < 81; i++) cells += `<i class="${on.has(i) ? "on" : ""}"></i>`;
+      return `<div class="qr ${size}" aria-label="模拟二维码">${cells}</div>`;
+    }
+
+    function mountainSvg(extra = "") {
+      return `
+        <svg class="mountain-svg ${extra}" viewBox="0 0 360 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 86 L58 38 L95 68 L146 28 L205 78 L250 44 L360 92 L360 100 L0 100Z" fill="rgba(43,83,45,.46)"></path>
+          <path d="M0 96 L45 66 L88 82 L132 54 L190 92 L236 66 L360 98 L360 100 L0 100Z" fill="rgba(248,243,231,.54)"></path>
+          <path d="M12 78 C72 62 104 68 160 62 C216 56 254 61 342 48" fill="none" stroke="rgba(255,255,255,.46)" stroke-width="4"></path>
+        </svg>
+      `;
+    }
+
+    function plantMarkup() {
+      return `
+        <div class="tianma-plant" aria-hidden="true">
+          <span class="plant-stem"></span>
+          <span class="plant-leaf l1"></span>
+          <span class="plant-leaf l2"></span>
+          <span class="plant-leaf l3"></span>
+          <span class="plant-root"></span>
+        </div>
+      `;
+    }
+
+    function farmerMarkup() {
+      return `
+        <div class="farmer-mini" aria-hidden="true">
+          <span class="farmer-hat"></span>
+          <span class="farmer-face"></span>
+          <span class="farmer-body"></span>
+        </div>
+      `;
+    }
+
+    function productArt(product, small = false) {
+      const id = Number(product.id);
+      const scenes = {
+        1: `
+          <span class="art-halo"></span>
+          <span class="art-leaf l1"></span>
+          <span class="art-leaf l2"></span>
+          <div class="art-stage">
+            <span class="slice s1"></span>
+            <span class="slice s2"></span>
+            <span class="slice s3"></span>
+            <span class="stand-pack"></span>
+            <span class="pack-window"></span>
+          </div>
+        `,
+        2: `
+          <span class="art-halo"></span>
+          <span class="art-leaf l1" style="left:72px;top:10px;"></span>
+          <span class="art-leaf l2" style="left:92px;top:18px;"></span>
+          <div class="art-stage">
+            <span class="fresh-root r1"></span>
+            <span class="fresh-root r2"></span>
+            <span class="fresh-root r3"></span>
+            <span class="gift-box"></span>
+            <span class="group-badge" style="right:14px;top:14px;">鲜采直送</span>
+          </div>
+        `,
+        3: `
+          <span class="art-halo"></span>
+          <div class="art-stage">
+            <span class="powder-jar"></span>
+            <span class="scoop"></span>
+            <span class="porridge-bowl"></span>
+          </div>
+        `,
+        4: `
+          <span class="art-halo"></span>
+          <span class="art-leaf l1" style="left:14px;top:16px;"></span>
+          <div class="art-stage">
+            <span class="gift-box" style="right:18px;bottom:18px;width:54px;height:34px;"></span>
+            <span class="gift-box lid"></span>
+            <span class="slice s1" style="left:22px;bottom:18px;"></span>
+            <span class="slice s4"></span>
+            <span class="slice s5"></span>
+          </div>
+        `,
+        5: `
+          <span class="art-halo"></span>
+          <div class="art-stage">
+            <span class="season-pack"></span>
+            <span class="steam st1"></span>
+            <span class="steam st2"></span>
+            <span class="steam st3"></span>
+            <span class="soup-pot"></span>
+          </div>
+        `,
+        6: `
+          <span class="art-halo"></span>
+          <div class="art-stage">
+            <span class="basket-crate"></span>
+            <span class="produce p1"></span>
+            <span class="produce p2"></span>
+            <span class="produce p3"></span>
+            <span class="produce p4"></span>
+            <span class="group-badge">组合装</span>
+          </div>
+        `,
+        7: `
+          <span class="art-halo"></span>
+          <div class="art-stage">
+            <span class="gift-box tall small-stack"></span>
+            <span class="gift-box tall"></span>
+            <span class="report-card-mini"></span>
+            <span class="group-badge" style="right:14px;top:14px;">企业礼赠</span>
+          </div>
+        `,
+        8: `
+          <span class="art-halo"></span>
+          <span class="art-leaf l1" style="left:70px;top:12px;"></span>
+          <div class="art-stage">
+            <span class="family-bowl"></span>
+            <span class="fresh-root r1" style="left:18px;bottom:34px;width:38px;"></span>
+            <span class="fresh-root r2" style="left:46px;bottom:42px;width:36px;"></span>
+            <span class="cold-bag"></span>
+          </div>
+        `
+      };
+      return `
+        <div class="product-art art-${id} ${small ? "small" : ""}" aria-hidden="true">
+          ${scenes[id] || scenes[1]}
+        </div>
+      `;
+    }
+
+    function productCard(product) {
+      const fav = state.favorites[product.id] ? "active" : "";
+      return `
+        <div class="product-card rise" role="button" tabindex="0" data-action="open-product" data-id="${product.id}" aria-label="查看${product.name}">
+          ${productArt(product)}
+          <div class="product-info">
+            <h3 class="product-name">${product.name}</h3>
+            <div class="tag-row">${product.tags.map((tag, i) => `<span class="tag ${i === 1 ? "blue" : i === 2 ? "gold" : ""}">${tag}</span>`).join("")}</div>
+            <div class="sales">${product.sales}</div>
+            <div class="price-line">
+              <span><b class="price">${money(product.price)}</b><span class="old-price">${money(product.oldPrice)}</span></span>
+            </div>
+            <div class="product-actions">
+              <span class="trace-mark">一物一码</span>
+              <span style="display:flex;gap:6px;">
+                <button class="fav-btn ${fav}" data-action="favorite" data-id="${product.id}" data-fav-id="${product.id}" aria-label="收藏${product.name}">♥</button>
+                <button class="add-btn" data-action="add-cart" data-id="${product.id}" aria-label="加入购物车">＋</button>
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function shopProduct(product) {
+      const fav = state.favorites[product.id] ? "active" : "";
+      return `
+        <div class="shop-product rise" role="button" tabindex="0" data-action="open-product" data-id="${product.id}" aria-label="查看${product.name}">
+          ${productArt(product, true)}
+          <div class="product-info">
+            <h3 class="product-name" style="min-height:auto;">${product.name}</h3>
+            <div class="tag-row">${product.tags.map((tag, i) => `<span class="tag ${i === 0 ? "" : "blue"}">${tag}</span>`).join("")}</div>
+            <div class="meta-line" style="margin-top:0;"><span>${product.sales}</span><span>评分 ${product.rating}</span></div>
+            <div class="price-line">
+              <span><b class="price">${money(product.price)}</b><span class="old-price">${money(product.oldPrice)}</span></span>
+              <span class="trace-mark">一码</span>
+            </div>
+            <div class="product-actions">
+              <button class="fav-btn ${fav}" data-action="favorite" data-id="${product.id}" data-fav-id="${product.id}">♥</button>
+              <button class="add-btn" data-action="add-cart" data-id="${product.id}">＋</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      app.classList.toggle("detail-mode", state.mode === "detail");
+      renderTopNav();
+      renderTabBar();
+      if (state.mode === "detail") {
+        renderDetail();
+      } else {
+        stopCarousel();
+        renderTab();
+      }
+      updateCartBadges();
+    }
+
+    function renderTopNav() {
+      const badge = `<span class="cart-badge" data-cart-count></span>`;
+      if (state.mode === "detail") {
+        topNav.innerHTML = `
+          <button class="icon-btn" data-action="back-detail" aria-label="返回">‹</button>
+          <div class="nav-left" style="text-align:center; flex:1;">
+            <h1 class="nav-title">商品详情</h1>
+            <div class="nav-sub">产地直采 · 安心溯源</div>
+          </div>
+          <div class="nav-actions">
+            <button class="icon-btn" data-action="share">↗</button>
+            <button class="icon-btn" data-action="cart">篓${badge}</button>
+          </div>
+        `;
+        return;
+      }
+
+      const configs = {
+        home: `
+          <div class="nav-left">
+            <div class="location-pill">吉林 · 白山 · 靖宇</div>
+            <div class="nav-sub">今日好物来自长白山</div>
+          </div>
+          <div class="nav-actions">
+            <button class="icon-btn" data-action="scan" aria-label="扫码">▦</button>
+            <button class="icon-btn" data-action="message" aria-label="消息">信</button>
+            <button class="icon-btn" data-action="customer" aria-label="客服">客</button>
+          </div>
+        `,
+        shop: `
+          <div class="nav-left"><h1 class="nav-title">天麻商城</h1><div class="nav-sub">分类选购长白山好天麻</div></div>
+          <div class="nav-actions">
+            <button class="icon-btn" data-action="search">⌕</button>
+            <button class="icon-btn" data-action="filter">筛</button>
+            <button class="icon-btn" data-action="cart">篓${badge}</button>
+          </div>
+        `,
+        trace: `
+          <div class="nav-left"><h1 class="nav-title">长白山天麻溯源</h1><div class="nav-sub">从吉林长白山到你的餐桌</div></div>
+          <div class="nav-actions">
+            <button class="icon-btn" data-action="trace-history">历</button>
+            <button class="icon-btn" data-action="customer">客</button>
+          </div>
+        `,
+        live: `
+          <div class="nav-left"><h1 class="nav-title">直播助农</h1><div class="nav-sub">看得见产地，吃得更放心</div></div>
+          <div class="nav-actions">
+            <button class="icon-btn" data-action="calendar">日</button>
+            <button class="icon-btn" data-action="remind">铃</button>
+          </div>
+        `,
+        mine: `
+          <div class="nav-left"><h1 class="nav-title">长白会员</h1><div class="nav-sub">长白豆 ${formatNumber(state.memberPoints)} · 山林会员</div></div>
+          <div class="nav-actions">
+            <button class="icon-btn" data-action="settings">设</button>
+            <button class="icon-btn" data-action="customer">客</button>
+          </div>
+        `
+      };
+      topNav.innerHTML = configs[state.currentTab];
+    }
+
+    function renderTabBar() {
+      tabBar.innerHTML = tabConfig.map(tab => `
+        <button class="tab-item ${state.currentTab === tab.id && state.mode !== "detail" ? "active" : ""}" data-action="tab" data-tab="${tab.id}">
+          <span class="tab-icon">${tab.icon}</span>
+          <span>${tab.label}</span>
+          ${tab.id === "shop" ? `<span class="tab-badge" data-cart-count></span>` : ""}
+        </button>
+      `).join("");
+    }
+
+    function renderTab() {
+      const map = {
+        home: renderHome,
+        shop: renderShop,
+        trace: renderTrace,
+        live: renderLive,
+        mine: renderMine
+      };
+      view.innerHTML = map[state.currentTab]();
+      view.scrollTop = 0;
+      if (state.currentTab === "home") requestAnimationFrame(animateStats);
+    }
+
+    function renderHome() {
+      const recommended = products.slice(0, 4);
+      return `
+        <section class="section">
+          <button class="search-pill" data-action="search"><span class="glass"></span><span>搜索 干天麻 / 天麻粉 / 天麻鸡汤</span></button>
+        </section>
+
+        <section class="section hero-banner">
+          <div class="cloud a"></div>
+          <div class="cloud b"></div>
+          ${mountainSvg()}
+          ${plantMarkup()}
+          ${farmerMarkup()}
+          <div class="hero-copy">
+            <div class="badge-shake">新人领 ¥20 助农补贴</div>
+            <h1>长白山天麻上新季</h1>
+            <p>山地好物，产地直发到家</p>
+            <button class="primary-btn breathe" data-action="coupon">立即助农</button>
+          </div>
+        </section>
+
+        <section class="section glass-panel">
+          <div class="section-title" style="margin:0 0 10px;"><h2>智能助农服务</h2><small>更像真实 App 的快捷入口</small></div>
+          <div class="quick-actions">
+            ${[
+              ["AI搭配", "AI", "ai-pairing"],
+              ["拼团助农", "拼", "team-buy"],
+              ["产地天气", "晴", "weather"],
+              ["礼盒定制", "礼", "gift-custom"]
+            ].map(item => `
+              <button class="quick-action" data-action="smart-feature" data-feature="${item[2]}">
+                <span class="quick-symbol">${item[1]}</span><span>${item[0]}</span>
+              </button>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="section grid-menu">
+          ${[
+            ["产地直采", "采", "direct"],
+            ["今日秒杀", "秒", "seckill"],
+            ["直播助农", "播", "live-tab"],
+            ["扫码溯源", "码", "scan"],
+            ["天麻食谱", "食", "recipe"],
+            ["健康搭配", "搭", "health"],
+            ["企业团购", "企", "group"],
+            ["农户故事", "农", "farmer"]
+          ].map(item => `
+            <button class="grid-item" data-action="home-feature" data-feature="${item[2]}">
+              <span class="grid-icon">${item[1]}</span><span>${item[0]}</span>
+            </button>
+          `).join("")}
+        </section>
+
+        <section class="section card stats-card">
+          <h2>你已和 28,436 位用户一起助力长白山天麻</h2>
+          <div class="stats-grid">
+            ${[
+              ["助农订单", 128920, "单"],
+              ["带动农户", 3260, "户"],
+              ["产地直发", 96800, "斤"],
+              ["公益积分", 8520000, "分"]
+            ].map(stat => `
+              <div class="stat-item">
+                <div class="stat-number" data-stat="${stat[1]}" data-suffix="${stat[2]}">0${stat[2]}</div>
+                <div class="stat-label">${stat[0]}</div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title"><h2>安心服务</h2><small>下单前可先确认</small></div>
+          <div class="feature-strip">
+            ${[
+              ["预计发货", "查看产地仓今日截单时间", "ship-time"],
+              ["企业报价", "一键生成团购预算单", "quote"],
+              ["礼盒贺卡", "为长辈添加祝福卡片", "gift-card"],
+              ["售后承诺", "查看破损补寄与退换规则", "after-sale"]
+            ].map(item => `
+              <button class="feature-card" data-action="service-card" data-service="${item[2]}"><b>${item[0]}</b><small>${item[1]}</small></button>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title"><h2>今日推荐商品</h2><button class="text-btn" data-action="tab" data-tab="shop">更多</button></div>
+          <div class="product-grid">${recommended.map(productCard).join("")}</div>
+        </section>
+
+        <section class="section card live-card">
+          <div class="live-topline">
+            <div>
+              <span class="live-tag">直播中</span>
+              <h2 style="margin:8px 0 4px;font-size:18px;">村支书带你看天麻基地</h2>
+              <div style="font-size:12px;opacity:.86;">在线 2.8万人 · 鲜天麻礼盒 1kg <b>¥99</b></div>
+            </div>
+            <button class="primary-btn" data-action="live-room">进直播间</button>
+          </div>
+          <div class="live-visual">
+            ${farmerMarkup()}
+            <span class="basket"></span>
+            <div class="danmu-line">
+              <span class="danmu" style="--top:4px;--delay:0s;">产地看着很放心</span>
+              <span class="danmu" style="--top:34px;--delay:1.3s;">刚下单一盒</span>
+              <span class="danmu" style="--top:20px;--delay:2.8s;">想给爸妈买</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title"><h2>天麻食养课堂</h2><small>传统食材 · 日常搭配</small></div>
+          <div class="classroom-grid">
+            ${["天麻炖鸡怎么做？", "干天麻和鲜天麻怎么选？", "给长辈买天麻礼盒怎么挑？"].map(title => `
+              <button class="article-card" data-action="recipe-detail" data-title="${title}">
+                <span class="article-thumb"></span>
+                <span><h3>${title}</h3><p>用简单做法，把长白山天麻变成安心家常味。</p></span>
+              </button>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderShop() {
+      let list = products.filter(item => item.category === state.currentCategory);
+      if (!list.length) list = products.slice(0, 4);
+      const merged = [...list, ...products.filter(item => !list.includes(item))].slice(0, 8);
+      return `
+        <section class="section">
+          <button class="search-pill" data-action="search"><span class="glass"></span><span>搜索商品、食谱、礼盒</span></button>
+        </section>
+
+        <section class="section chip-scroll">
+          ${scenes.map(scene => `<button class="pill-btn ${state.currentScene === scene ? "active" : ""}" data-action="scene" data-scene="${scene}">${scene}</button>`).join("")}
+        </section>
+
+        <section class="section glass-panel">
+          <div class="section-title" style="margin:0 0 10px;"><h2>商城智能导购</h2><small>按人群、场景和预算选</small></div>
+          <div class="feature-strip">
+            ${[
+              ["给长辈买", "推荐礼盒和切片", "elder"],
+              ["家庭煲汤", "推荐汤包和鲜天麻", "soup"],
+              ["企业采购", "生成报价清单", "enterprise"],
+              ["补货提醒", state.reminderOn ? "已开启库存提醒" : "低库存自动提醒", "restock"]
+            ].map(item => `<button class="feature-card" data-action="shop-guide" data-guide="${item[2]}"><b>${item[0]}</b><small>${item[1]}</small></button>`).join("")}
+          </div>
+        </section>
+
+        ${state.shopFilter ? `<section class="section"><span class="tag red">当前筛选：${state.shopFilter}</span></section>` : ""}
+
+        <section class="section category-layout">
+          <div class="category-list">
+            ${categories.map(cat => `<button class="category-btn ${state.currentCategory === cat ? "active" : ""}" data-action="category" data-category="${cat}">${cat}</button>`).join("")}
+          </div>
+          <div>
+            <div class="shop-banner">
+              <div>
+                <h3>吉林长白山原产地直供</h3>
+                <p>限时助农补贴，满199减30</p>
+              </div>
+              <button class="primary-btn" data-action="shop-subsidy">${state.coupons.shopSubsidy ? "已领取" : "领取补贴"}</button>
+            </div>
+            <div class="section-title"><h2>${state.currentCategory}</h2><small>${state.currentScene}</small></div>
+            <div class="sort-bar">
+              ${sorts.map(sort => `<button class="sort-btn ${state.currentSort === sort ? "active" : ""}" data-action="sort" data-sort="${sort}">${sort}${sort === "价格" && state.currentSort === "价格" ? (state.priceAsc ? " ↑" : " ↓") : ""}</button>`).join("")}
+            </div>
+            <div class="product-list">${merged.map(shopProduct).join("")}</div>
+            <button class="floating-cart" data-action="cart" aria-label="打开购物车">篓<span class="cart-badge" data-cart-count></span></button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTrace() {
+      return `
+        <section class="section card trace-qr-card">
+          <h2 style="margin:0 0 4px;">扫描包装二维码</h2>
+          <p style="margin:0;color:var(--muted);font-size:13px;">查询产地、批次、检测报告、物流轨迹</p>
+          ${qrMarkup("large")}
+          <button class="primary-btn breathe" data-action="scan">开始扫码</button>
+        </section>
+
+        <section class="section card detail-card batch-box">
+          <div class="section-title" style="margin:0;"><h2>批次查询</h2><small>一物一码</small></div>
+          <input class="input" id="traceInput" placeholder="请输入溯源批次号" value="${state.traceInput}">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="pill-btn" data-action="fill-batch">CBSTM-2026-0918</button>
+            <button class="primary-btn" data-action="query-batch">查询</button>
+          </div>
+        </section>
+
+        <section class="section glass-panel">
+          <div class="section-title" style="margin:0 0 10px;"><h2>溯源工具</h2><small>报告、分享、订阅</small></div>
+          <div class="quick-actions">
+            ${[
+              ["下载报告", "报", "download-report"],
+              ["分享溯源", "享", "share-trace"],
+              ["物流订阅", "订", "subscribe-logistics"],
+              ["批次对比", "比", "compare-batch"]
+            ].map(item => `<button class="quick-action" data-action="trace-tool" data-tool="${item[2]}"><span class="quick-symbol">${item[1]}</span><span>${item[0]}</span></button>`).join("")}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title"><h2>产地地图</h2><small>吉林长白山</small></div>
+          <div class="map-wrap">
+            <div class="terrace-lines"></div>
+            <div class="map-label">吉林白山 · 长白山</div>
+            <button class="base-point" data-action="map-point" aria-label="生态种植基地"></button>
+            <div class="cloud a" style="right:24px;top:34px;opacity:.56;"></div>
+          </div>
+        </section>
+
+        <section class="section card detail-card">
+          <div class="section-title" style="margin:0 0 12px;"><h2>溯源时间轴</h2><small>${products[0].traceCode}</small></div>
+          <div class="timeline">
+            ${[
+              ["挖", "2026.09.18", "林下采挖"],
+              ["洗", "2026.09.19", "分拣清洗"],
+              ["烘", "2026.09.20", "低温烘干"],
+              ["检", "2026.09.21", "质检入库"],
+              ["发", "2026.09.22", "产地发货"]
+            ].map(item => `<div class="timeline-item"><span class="timeline-icon">${item[0]}</span><div><b>${item[1]}</b><p style="margin:3px 0 0;color:var(--muted);font-size:13px;">${item[2]}</p></div></div>`).join("")}
+          </div>
+        </section>
+
+        <section class="section report-card">
+          <h2 style="margin:0 0 10px;">检测报告卡片</h2>
+          <div class="info-list">
+            <div class="info-line"><b>检测机构</b><span>吉林省农产品质量安全监督检验测试综合中心</span></div>
+            <div class="info-line"><b>检测项目</b><span>水分、灰分、农残、重金属</span></div>
+            <div class="info-line"><b>检测结果</b><span>合格</span></div>
+            <div class="info-line"><b>报告编号</b><span>JLCBSTM20260921</span></div>
+          </div>
+          <button class="primary-btn" style="margin-top:12px;" data-action="report">查看报告</button>
+        </section>
+
+        <section class="section card detail-card farmer-story">
+          <div class="farmer-avatar"></div>
+          <div>
+            <h2 style="margin:0 0 5px;">农户：王阿姨</h2>
+            <p style="margin:0;color:var(--muted);font-size:13px;line-height:1.5;">种植年限 8 年 · 吉林省白山市靖宇县。线上订单让收入更稳定，减少中间环节。</p>
+            <span class="like-wrap"><button class="pill-btn" style="margin-top:10px;" data-action="farmer-like">为农户点赞 <b id="farmerLike">${state.farmerLikes}</b></button></span>
+          </div>
+        </section>
+
+        <section class="section card certificate-card">
+          <h3>助农贡献</h3>
+          <div class="stats-grid">
+            <div class="mini-card"><b>2,386 单</b>本批次已售</div>
+            <div class="mini-card"><b>52 户</b>带动农户</div>
+            <div class="mini-card"><b>9,860 斤</b>累计发货</div>
+            <div class="mini-card"><b>3 笔</b>你的助力订单</div>
+          </div>
+          <button class="primary-btn" style="margin-top:14px;" data-action="certificate">生成助农证书</button>
+        </section>
+      `;
+    }
+
+    function renderLive() {
+      return `
+        <section class="section chip-scroll">
+          ${liveFilters.map(filter => `<button class="pill-btn ${state.selectedLiveFilter === filter ? "active" : ""}" data-action="live-filter" data-filter="${filter}">${filter}</button>`).join("")}
+        </section>
+
+        <section class="section glass-panel">
+          <div class="quick-actions">
+            ${[
+              ["连麦提问", "问", "ask"],
+              ["直播抽奖", "奖", "lottery"],
+              ["预约回放", "回", "replay"],
+              [state.reminderOn ? "已提醒" : "开播提醒", "铃", "live-remind"]
+            ].map(item => `<button class="quick-action" data-action="live-tool" data-tool="${item[2]}"><span class="quick-symbol">${item[1]}</span><span>${item[0]}</span></button>`).join("")}
+          </div>
+        </section>
+
+        <section class="section card live-card">
+          <div class="live-topline">
+            <div>
+              <span class="live-tag">直播中</span>
+              <h2 style="margin:8px 0 4px;font-size:19px;">村支书带你看天麻基地</h2>
+              <div style="font-size:12px;opacity:.88;">在线人数 2.8万人 · ${state.selectedLiveFilter}</div>
+            </div>
+            <div style="text-align:right;font-weight:950;"><small>倒计时</small><br><span data-countdown>${formatCountdown(state.liveCountdown)}</span></div>
+          </div>
+          <div class="live-visual">
+            ${farmerMarkup()}
+            <span class="basket"></span>
+            <span class="badge-shake" style="position:absolute;right:12px;top:12px;margin:0;">限时秒杀</span>
+            <span class="pill-btn" style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.85);color:var(--red);">直播间专享 ¥20</span>
+            <div class="danmu-line">
+              <span class="danmu" style="--top:4px;--delay:0s;">产地看着很放心</span>
+              <span class="danmu" style="--top:32px;--delay:1.4s;">刚下单一盒</span>
+              <span class="danmu" style="--top:18px;--delay:2.8s;">给爸妈买</span>
+            </div>
+          </div>
+          <div class="live-topline">
+            <div><b>鲜天麻礼盒 1kg</b><div class="price">¥99</div></div>
+            <button class="primary-btn breathe" data-action="live-room">进直播间</button>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title"><h2>其他直播</h2><small>产地现场</small></div>
+          <div class="classroom-grid">
+            ${["农户阿姨教你做天麻炖鸡", "产地仓今日发货实拍", "专家讲解如何挑选好天麻", "长白山基地采挖现场"].map((title, index) => `
+              <button class="article-card" data-action="live-room" data-title="${title}">
+                <span class="article-thumb" style="background:linear-gradient(135deg, ${index % 2 ? "var(--brown), #d7b071" : "var(--blue), #82a2e7"});"></span>
+                <span><h3>${title}</h3><p>在线 ${["1.2万", "9,860", "7,320", "2.1万"][index]} · 点击进入直播间</p></span>
+              </button>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMine() {
+      return `
+        <section class="section card member-card">
+          <h2>山野食养家</h2>
+          <p>山林会员 · 长白豆 ${formatNumber(state.memberPoints)}</p>
+          <div class="progress"><i></i></div>
+          <p>距离金麻会员还差 1,240 成长值</p>
+        </section>
+
+        <section class="section">
+          <div class="section-title"><h2>会员权益</h2><small>专属服务</small></div>
+          <div class="benefit-grid">
+            ${["每月优惠券", "会员专享价", "直播优先抢购", "溯源报告下载", "生日礼", "企业团购折扣"].map(item => `
+              <button class="benefit-item" data-action="benefit" data-name="${item}">${item}</button>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title"><h2>我的订单</h2><button class="text-btn" data-action="order-entry" data-name="全部">全部</button></div>
+          <div class="order-grid">
+            ${[["待付款", 1], ["待发货", 2], ["待收货", 3], ["售后", 0]].map(item => `
+              <button class="order-item" data-action="order-entry" data-name="${item[0]}">${item[0]}${item[1] ? `<span class="order-badge">${item[1]}</span>` : ""}</button>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="section card certificate-card">
+          <h3>助农证书</h3>
+          <p style="margin:0 0 6px;color:var(--muted);line-height:1.5;">你已助力 18 笔长白山天麻订单</p>
+          <div class="two-col">
+            <div class="mini-card"><b>¥2,386</b>累计助农金额</div>
+            <div class="mini-card"><b>6 张</b>已生成证书</div>
+          </div>
+          <button class="primary-btn" style="margin-top:12px;" data-action="certificate">生成助农证书</button>
+        </section>
+
+        <section class="section">
+          <div class="section-title"><h2>我的工具</h2><small>常用入口</small></div>
+          <div class="tool-grid">
+            ${[
+              ["优惠券", "coupon"],
+              ["积分商城", "points"],
+              ["地址管理", "address"],
+              ["客服中心", "customer"],
+              ["企业团购", "group"],
+              ["关于长白山天麻", "brand"],
+              ["设置", "settings"]
+            ].map(item => `<button class="tool-item" data-action="tool" data-tool="${item[1]}">${item[0]}</button>`).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDetail() {
+      const product = productById(state.currentProductId);
+      const fav = state.favorites[product.id] ? "active" : "";
+      view.innerHTML = `
+        <section class="section carousel">
+          <div class="carousel-badge"><span>助农直采</span><span>一物一码</span></div>
+          <div class="slides" id="slides" style="transform:translateX(-${state.detailSlide * 100}%);">
+            <div class="slide">${productArt(product)}${plantMarkup()}</div>
+            <div class="slide mountain">${mountainSvg()}${farmerMarkup()}<div class="map-label" style="top:28px;">长白山产地背景</div></div>
+            <div class="slide report"><div class="report-card" style="width:78%;">${qrMarkup("tiny")}<h2 style="margin:12px 0 6px;">检测报告</h2><p style="margin:0;color:var(--muted);">批次 ${product.traceCode}</p></div></div>
+          </div>
+          <div class="dots">
+            ${[0,1,2].map(i => `<button class="dot ${state.detailSlide === i ? "active" : ""}" data-action="slide-dot" data-index="${i}"></button>`).join("")}
+          </div>
+        </section>
+
+        <section class="section card detail-info">
+          <h1>吉林长白山干天麻切片 250g 原产地直发</h1>
+          <div class="tag-row">${["长白山原产", "一物一码", "助农直采", "产地直发", "适合送礼"].map((tag, i) => `<span class="tag ${i % 2 ? "blue" : ""}">${tag}</span>`).join("")}</div>
+          <div><span class="price">¥128</span><span class="old-price">¥168</span></div>
+          <div class="meta-line"><span>已售 2.3万</span><span>评分 4.9</span><span>库存：仅剩 238 件</span></div>
+        </section>
+
+        <section class="section card detail-card">
+          <div class="section-title" style="margin:0 0 10px;"><h2>优惠券</h2><small>助农补贴</small></div>
+          <div class="coupon-row">
+            ${[["subsidy20", "助农补贴 ¥20"], ["full30", "满199减30"], ["new15", "新人券 ¥15"]].map(c => `
+              <div class="coupon-mini">${c[1]}<br><button class="${state.coupons[c[0]] ? "claimed" : ""}" data-action="claim-coupon" data-coupon="${c[0]}">${state.coupons[c[0]] ? "已领取" : "领取"}</button></div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="section card detail-card">
+          <div class="section-title" style="margin:0 0 10px;"><h2>规格选择</h2><small>数量 ${state.detailQty}</small></div>
+          <div class="spec-row">
+            ${["250g 袋装", "500g 礼盒", "1kg 家庭装"].map(spec => `<button class="ghost-btn ${state.selectedSpec === spec ? "active" : ""}" data-action="spec" data-spec="${spec}">${spec}</button>`).join("")}
+          </div>
+          <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;">
+            <b>购买数量</b>
+            <span class="qty-box"><button data-action="detail-qty" data-type="minus">−</button><span>${state.detailQty}</span><button data-action="detail-qty" data-type="plus">＋</button></span>
+          </div>
+        </section>
+
+        <section class="section card detail-card">
+          <h2 style="margin:0 0 8px;">这是一笔真实助农订单</h2>
+          <p style="margin:0 0 12px;color:var(--muted);line-height:1.55;">每购买一份，平台将为长白山天麻种植农户增加一笔稳定订单。</p>
+          <div class="info-list">
+            <div class="info-line"><b>合作社</b><span>长白山天麻种植合作社</span></div>
+            <div class="info-line"><b>农户收益</b><span>订单直连</span></div>
+            <div class="info-line"><b>平台服务</b><span>产地发货</span></div>
+          </div>
+          <button class="pill-btn" style="margin-top:12px;" data-action="farmer-modal">查看农户故事</button>
+        </section>
+
+        <section class="section card detail-card">
+          <h2 style="margin:0 0 8px;">从长白山到你家，全程可查</h2>
+          <div class="info-list">
+            <div class="info-line"><b>产地</b><span>吉林省白山市靖宇县</span></div>
+            <div class="info-line"><b>基地</b><span>长白山林下生态种植基地</span></div>
+            <div class="info-line"><b>采收批次</b><span>CBSTM-2026-0918</span></div>
+            <div class="info-line"><b>检测报告</b><span>已上传</span></div>
+            <div class="info-line"><b>仓储状态</b><span>已入产地仓</span></div>
+            <div class="info-line"><b>物流方式</b><span>产地直发</span></div>
+          </div>
+          <button class="primary-btn" style="margin-top:12px;" data-action="trace-full">查看完整溯源</button>
+        </section>
+
+        <section class="section card detail-card">
+          <h2 style="margin:0 0 10px;">商品详情</h2>
+          <div class="two-col">
+            ${["长白山天麻介绍", "种植环境", "采挖过程", "低温烘干工艺", "食用方法", "适用场景", "售后保障"].map(item => `<div class="mini-card"><b>${item}</b>产地信息清晰，适合家庭食养与礼赠场景。</div>`).join("")}
+          </div>
+        </section>
+
+        <section class="section card detail-card">
+          <div class="section-title" style="margin:0 0 10px;"><h2>用户评价</h2><small>评分 4.9</small></div>
+          <div class="tag-row">${["包装精美", "适合送礼", "煲汤很香", "切片完整", "发货快", "溯源放心"].map(tag => `<span class="tag gold">${tag}</span>`).join("")}</div>
+          <div class="mini-card"><b>山间清风</b>给爸妈买的，包装很好，还能查溯源。</div>
+          <div class="mini-card" style="margin-top:8px;"><b>慢炖生活</b>炖鸡汤很香，切片完整，发货也快。</div>
+        </section>
+
+        <div class="detail-buy-bar">
+          <button class="round-btn" data-action="customer">客</button>
+          <button class="round-btn ${fav}" data-action="favorite" data-id="${product.id}" data-fav-id="${product.id}">♥</button>
+          <button class="round-btn" data-action="cart">篓<span class="cart-badge" data-cart-count></span></button>
+          <button class="ghost-btn" data-action="add-cart-detail">加入购物车</button>
+          <button class="primary-btn" data-action="buy-now">立即购买</button>
+        </div>
+      `;
+      view.scrollTop = 0;
+      startCarousel();
+    }
+
+    function animateStats() {
+      if (state.statsAnimated) return;
+      const nodes = view.querySelectorAll("[data-stat]");
+      nodes.forEach(node => {
+        const target = Number(node.dataset.stat);
+        const suffix = node.dataset.suffix;
+        const start = performance.now();
+        const duration = 1100;
+        function tick(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          node.textContent = `${formatNumber(Math.floor(target * eased))}${suffix}`;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+      state.statsAnimated = true;
+    }
+
+    function startCarousel() {
+      stopCarousel();
+      carouselTimer = setInterval(() => {
+        if (state.mode !== "detail") return;
+        state.detailSlide = (state.detailSlide + 1) % 3;
+        updateCarousel();
+      }, 3000);
+    }
+
+    function stopCarousel() {
+      clearInterval(carouselTimer);
+      carouselTimer = null;
+    }
+
+    function updateCarousel() {
+      const slides = document.getElementById("slides");
+      if (slides) slides.style.transform = `translateX(-${state.detailSlide * 100}%)`;
+      document.querySelectorAll(".dot").forEach((dot, index) => dot.classList.toggle("active", index === state.detailSlide));
+    }
+
+    function setTab(tab, shouldToast = true) {
+      state.mode = "tab";
+      state.currentTab = tab;
+      state.previousTab = tab;
+      render();
+      const label = tabConfig.find(item => item.id === tab)?.label || tab;
+      if (shouldToast) showToast(`已切换到：${label}`);
+    }
+
+    function openDetail(id) {
+      state.previousTab = state.currentTab;
+      state.mode = "detail";
+      state.currentProductId = Number(id);
+      state.detailSlide = 0;
+      state.detailQty = 1;
+      state.selectedSpec = "250g 袋装";
+      render();
+      showToast("已进入商品详情");
+    }
+
+    function backFromDetail() {
+      state.mode = "tab";
+      state.currentTab = state.previousTab || "home";
+      render();
+    }
+
+    function updateCartBadges() {
+      const count = cartCount();
+      document.querySelectorAll("[data-cart-count]").forEach(node => {
+        node.textContent = count;
+        node.classList.toggle("show", count > 0);
+      });
+    }
+
+    function updateFavoriteButtons(id) {
+      document.querySelectorAll(`[data-fav-id="${id}"]`).forEach(btn => {
+        btn.classList.toggle("active", !!state.favorites[id]);
+      });
+    }
+
+    function addToCart(id, qty = 1, spec = "默认规格") {
+      const product = productById(id);
+      const found = state.cart.find(item => item.id === product.id && item.spec === spec);
+      if (found) found.qty += qty;
+      else state.cart.push({ id: product.id, name: product.name, price: product.price, spec, qty });
+      updateCartBadges();
+      if (cartDrawer.classList.contains("active")) renderCartDrawer();
+    }
+
+    function flyToCart(button) {
+      const appRect = app.getBoundingClientRect();
+      const from = button.getBoundingClientRect();
+      const target = tabBar.querySelector('[data-tab="shop"]')?.getBoundingClientRect() || appRect;
+      const dot = document.createElement("span");
+      dot.className = "fly-dot";
+      dot.style.left = `${from.left - appRect.left + from.width / 2 - 11}px`;
+      dot.style.top = `${from.top - appRect.top + from.height / 2 - 11}px`;
+      dot.style.setProperty("--tx", `${target.left - from.left + target.width / 2}px`);
+      dot.style.setProperty("--ty", `${target.top - from.top + target.height / 2}px`);
+      flyLayer.appendChild(dot);
+      setTimeout(() => dot.remove(), 700);
+    }
+
+    function openCart() {
+      renderCartDrawer();
+      cartDrawer.classList.add("active");
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove("active");
+    }
+
+    function renderCartDrawer() {
+      const total = cartTotal();
+      const body = state.cart.length ? `
+        <div class="cart-items">
+          ${state.cart.map((item, index) => `
+            <div class="cart-item">
+              <div>
+                <b>${item.name}</b>
+                <div style="color:var(--muted);font-size:12px;margin-top:4px;">规格：${item.spec}</div>
+                <div class="price" style="font-size:16px;margin-top:6px;">${money(item.price)}</div>
+              </div>
+              <div style="display:grid;gap:8px;justify-items:end;">
+                <button class="modal-close" data-action="cart-remove" data-index="${index}">×</button>
+                <span class="qty-box"><button data-action="cart-qty" data-index="${index}" data-type="minus">−</button><span>${item.qty}</span><button data-action="cart-qty" data-index="${index}" data-type="plus">＋</button></span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="cart-footer">
+          <div><small style="color:var(--muted);font-weight:800;">合计金额</small><div class="price">${money(total)}</div></div>
+          <div style="display:flex;gap:8px;">
+            <button class="ghost-btn" data-action="cart-clear">清空购物车</button>
+            <button class="primary-btn" data-action="checkout-cart">去结算</button>
+          </div>
+        </div>
+      ` : `
+        <div class="empty">
+          <div>
+            ${qrMarkup("tiny")}
+            <p>购物车还是空的，去逛逛长白山好物吧。</p>
+            <button class="primary-btn" data-action="go-shop">去商城</button>
+          </div>
+        </div>
+      `;
+      cartDrawer.innerHTML = `
+        <div class="cart-panel">
+          <div class="cart-header">
+            <h3 style="margin:0;">购物车</h3>
+            <button class="modal-close" data-action="close-cart">×</button>
+          </div>
+          ${body}
+        </div>
+      `;
+    }
+
+    function openScanner() {
+      scannerLayer.innerHTML = `
+        <div class="scanner-box">
+          <button class="modal-close" style="float:right;background:rgba(255,255,255,.16);color:white;" data-action="close-scanner">×</button>
+          <h2 style="margin:8px 0 4px;">扫码溯源</h2>
+          <p id="scanText" style="margin:0;opacity:.82;">请将包装二维码放入扫描框</p>
+          <div class="scan-frame">${qrMarkup()}</div>
+          <p style="margin:0;font-size:12px;opacity:.74;">模拟识别中，结果仅用于原型演示</p>
+        </div>
+      `;
+      scannerLayer.classList.add("active");
+      setTimeout(() => {
+        const scanText = document.getElementById("scanText");
+        if (scanText && scannerLayer.classList.contains("active")) scanText.textContent = "识别成功：CBSTM-2026-0918";
+      }, 1000);
+      setTimeout(() => {
+        if (!scannerLayer.classList.contains("active")) return;
+        scannerLayer.classList.remove("active");
+        openModal("trace-full");
+      }, 1550);
+    }
+
+    function closeScanner() {
+      scannerLayer.classList.remove("active");
+    }
+
+    function openOrder(source = "cart") {
+      state.checkoutSource = source;
+      if (source === "cart") {
+        if (!state.cart.length) {
+          showToast("购物车还是空的");
+          return;
+        }
+        state.checkoutItems = state.cart.map(item => ({ ...item }));
+      } else if (source === "live") {
+        const product = productById(2);
+        state.checkoutItems = [{ id: product.id, name: product.name, price: product.price, spec: "1kg 直播礼盒", qty: 1 }];
+      } else {
+        const product = productById(state.currentProductId);
+        state.checkoutItems = [{ id: product.id, name: product.name, price: product.price, spec: state.selectedSpec, qty: state.detailQty }];
+      }
+      openModal("order");
+    }
+
+    function modalShell(title, body, mode = "sheet") {
+      modalLayer.innerHTML = `
+        <div class="modal-box ${mode}">
+          <div class="modal-header">
+            <h3>${title}</h3>
+            <button class="modal-close" data-action="close-modal">×</button>
+          </div>
+          <div class="modal-body">${body}</div>
+        </div>
+      `;
+      modalLayer.classList.add("active");
+    }
+
+    function closeModal() {
+      modalLayer.classList.remove("active");
+    }
+
+    function openModal(type, payload = {}) {
+      const templates = {
+        search: () => {
+          const hot = ["长白山天麻", "天麻切片", "鲜天麻礼盒", "天麻炖鸡", "企业团购", "助农直播"];
+          return modalShell("搜索", `
+            <input class="input" id="modalSearchInput" placeholder="搜索 干天麻 / 天麻粉 / 天麻鸡汤">
+            <button class="primary-btn" data-action="search-submit">开始搜索</button>
+            <div><b>热门搜索</b><div class="tag-row" style="margin-top:10px;">${hot.map(word => `<button class="pill-btn" data-action="hot-search" data-word="${word}">${word}</button>`).join("")}</div></div>
+          `);
+        },
+        coupon: () => modalShell("优惠券中心", `
+          ${[["subsidy20", "助农补贴 ¥20", "可用于长白山天麻产地直发商品"], ["full30", "满199减30", "礼盒与家庭装可叠加使用"], ["new15", "新人券 ¥15", "新用户首单专享"], ["live20", "直播专享 ¥20", "直播间下单可用"]].map(c => `
+            <div class="coupon-mini" style="text-align:left;padding:12px;">
+              <b>${c[1]}</b><p style="margin:5px 0;color:var(--muted);">${c[2]}</p>
+              <button class="${state.coupons[c[0]] ? "claimed" : ""}" data-action="claim-coupon" data-coupon="${c[0]}">${state.coupons[c[0]] ? "已领取" : "领取"}</button>
+            </div>
+          `).join("")}
+        `),
+        seckill: () => modalShell("今日秒杀", `
+          <div class="shop-banner"><div><h3>鲜天麻礼盒 1kg</h3><p>秒杀价 ¥99 · 倒计时 <span data-countdown>${formatCountdown(state.liveCountdown)}</span></p></div><button class="primary-btn" data-action="buy-live">马上抢</button></div>
+          <div class="product-list">${products.slice(0, 3).map(shopProduct).join("")}</div>
+        `),
+        recipe: () => modalShell("天麻食谱", `
+          ${["天麻炖鸡：先将鸡块焯水，加入天麻切片、姜片，小火慢炖。", "天麻蒸蛋：天麻粉少量搭配蛋液，蒸至细嫩，适合日常早餐。", "天麻菌菇汤：天麻切片与菌菇同煮，味道清爽。"].map(text => `<div class="mini-card">${text}</div>`).join("")}
+        `),
+        health: () => modalShell("健康搭配", `
+          <div class="two-col">
+            <div class="mini-card"><b>煲汤搭配</b>天麻切片、鸡肉、菌菇，适合家庭食养。</div>
+            <div class="mini-card"><b>早餐搭配</b>天麻粉可少量加入粥、羹、牛奶。</div>
+            <div class="mini-card"><b>长辈关怀</b>选择礼盒装，配溯源卡和检测报告。</div>
+            <div class="mini-card"><b>企业采购</b>支持批量定制与助农证书。</div>
+          </div>
+        `),
+        group: () => modalShell("企业团购", `
+          <div class="certificate-card"><h3>企业助农礼盒方案</h3><p style="color:var(--muted);line-height:1.6;">支持 50 份起订、礼盒定制、批量开票、专属助农证书与员工收货地址导入。</p><button class="primary-btn" data-action="customer">联系团购顾问</button></div>
+          <div class="two-col"><div class="mini-card"><b>标准礼盒</b>¥299/份</div><div class="mini-card"><b>尊享礼盒</b>¥499/份</div></div>
+        `),
+        farmer: () => modalShell("农户故事", `
+          <div class="farmer-story"><div class="farmer-avatar"></div><div><h3 style="margin:0 0 6px;">王阿姨 · 种植 8 年</h3><p style="margin:0;color:var(--muted);line-height:1.55;">她家在吉林省白山市靖宇县，过去主要依赖线下收购。现在通过线上订单，合作社能提前规划采收，收入更稳定。</p></div></div>
+          <div class="mini-card"><b>订单直连</b>每一份长白山天麻订单都记录批次和合作社信息，让消费者看得见产地。</div>
+        `),
+        "trace-full": () => modalShell("完整溯源", `
+          <div class="map-wrap"><div class="terrace-lines"></div><div class="map-label">吉林省白山市靖宇县</div><span class="base-point"></span><div class="cloud b" style="right:20px;top:36px;"></div></div>
+          <div class="info-list">
+            <div class="info-line"><b>产地</b><span>吉林省白山市靖宇县</span></div>
+            <div class="info-line"><b>基地</b><span>长白山林下生态种植基地</span></div>
+            <div class="info-line"><b>采收批次</b><span>CBSTM-2026-0918</span></div>
+            <div class="info-line"><b>检测报告</b><span>已上传 · 合格</span></div>
+            <div class="info-line"><b>仓储状态</b><span>已入产地仓</span></div>
+            <div class="info-line"><b>物流方式</b><span>产地直发</span></div>
+          </div>
+          <div class="timeline">
+            ${["2026.09.18 林下采挖", "2026.09.19 分拣清洗", "2026.09.20 低温烘干", "2026.09.21 质检入库", "2026.09.22 产地发货"].map((text, i) => `<div class="timeline-item"><span class="timeline-icon">${i + 1}</span><div>${text}</div></div>`).join("")}
+          </div>
+          <button class="primary-btn" data-action="report">查看检测报告</button>
+        `),
+        report: () => modalShell("检测报告", `
+          <div class="report-card">
+            <h2 style="margin:0 0 12px;">吉林省农产品质量安全监督检验测试综合中心</h2>
+            <div class="info-list">
+              <div class="info-line"><b>报告编号</b><span>JLCBSTM20260921</span></div>
+              <div class="info-line"><b>检测项目</b><span>水分、灰分、农残、重金属</span></div>
+              <div class="info-line"><b>检测结果</b><span>合格</span></div>
+              <div class="info-line"><b>检测日期</b><span>2026.09.21</span></div>
+            </div>
+          </div>
+          <p style="margin:0;color:var(--muted);line-height:1.55;">报告卡片为原型模拟，用于展示一物一码和检测信息入口。</p>
+        `, "center"),
+        live: () => modalShell(payload.title || "直播间", `
+          <div class="live-card card">
+            <div class="live-topline"><div><span class="live-tag">直播中</span><h2 style="margin:8px 0;">村支书带你看天麻基地</h2><p style="margin:0;opacity:.86;">主播：长白山天麻合作社 · 在线 2.8万人</p></div></div>
+            <div class="live-visual">${farmerMarkup()}<span class="basket"></span><div class="danmu-line"><span class="danmu" style="--top:4px;--delay:0s;">产地看着很放心</span><span class="danmu" style="--top:30px;--delay:1.2s;">刚领券</span><span class="danmu" style="--top:18px;--delay:2.4s;">想给爸妈买</span></div></div>
+          </div>
+          <div class="shop-product">${productArt(products[1], true)}<div class="product-info"><h3 class="product-name" style="min-height:auto;">鲜天麻礼盒 1kg</h3><div class="price">¥99</div><p style="margin:4px 0;color:var(--muted);font-size:12px;">直播间专享，产地冷链直发</p></div></div>
+          <div class="coupon-mini" style="text-align:left;">直播间专享 ¥20<br><button class="${state.coupons.live20 ? "claimed" : ""}" data-action="claim-coupon" data-coupon="live20">${state.coupons.live20 ? "已领取" : "领取优惠券"}</button></div>
+          <button class="primary-btn breathe" data-action="buy-live">立即下单</button>
+        `),
+        order: () => {
+          const total = state.checkoutItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+          const coupon = total >= 199 ? 30 : 15;
+          const subsidy = 20;
+          const pay = Math.max(0, total - coupon - subsidy);
+          return modalShell("确认订单", `
+            ${state.checkoutItems.map(item => `<div class="cart-item"><div><b>${item.name}</b><div style="color:var(--muted);font-size:12px;margin-top:4px;">规格：${item.spec} · 数量：${item.qty}</div></div><div class="price">${money(item.price * item.qty)}</div></div>`).join("")}
+            <div class="info-list">
+              <div class="info-line"><b>商品金额</b><span>${money(total)}</span></div>
+              <div class="info-line"><b>优惠券抵扣</b><span>-${money(coupon)}</span></div>
+              <div class="info-line"><b>助农补贴</b><span>-${money(subsidy)}</span></div>
+              <div class="info-line"><b>配送地址</b><span>吉林省白山市靖宇县示例地址</span></div>
+              <div class="info-line"><b>配送方式</b><span>产地直发</span></div>
+              <div class="info-line"><b>实付款</b><span class="price">${money(pay)}</span></div>
+            </div>
+            <button class="primary-btn breathe" data-action="submit-order">提交订单</button>
+          `);
+        },
+        certificate: () => modalShell("助农证书", `
+          <div class="certificate">
+            <h2>助农证书</h2>
+            <p><b>感谢你支持吉林长白山天麻</b></p>
+            <p>本次订单已为长白山天麻农户增加一笔稳定订单。</p>
+            <p>每一份订单，都是一次真实助农。</p>
+            <div class="seal">长白优选</div>
+            <p style="font-size:12px;color:var(--muted);">证书编号：CBYX-2026-CBSTM-0918</p>
+          </div>
+        `, "center"),
+        customer: () => modalShell("客服售后", `
+          <div class="mini-card"><b>在线客服</b>你好，我是长白优选客服，可协助查询订单、溯源报告、售后进度和企业团购。</div>
+          <div class="two-col"><button class="pill-btn" data-action="customer-reply" data-msg="订单查询">订单查询</button><button class="pill-btn" data-action="customer-reply" data-msg="售后服务">售后服务</button><button class="pill-btn" data-action="customer-reply" data-msg="溯源报告">溯源报告</button><button class="pill-btn" data-action="customer-reply" data-msg="企业团购">企业团购</button></div>
+        `),
+        settings: () => modalShell("设置", `
+          ${["账号与安全", "消息通知", "隐私设置", "收货偏好", "清除缓存"].map(item => `<button class="article-card" data-action="setting-item" data-name="${item}"><span class="article-thumb"></span><span><h3>${item}</h3><p>点击查看或调整 ${item}</p></span></button>`).join("")}
+        `),
+        brand: () => modalShell("关于长白山天麻", `
+          <div class="hero-banner" style="min-height:160px;">${mountainSvg()}${plantMarkup()}<div class="hero-copy"><h1>来自长白山的安心好天麻</h1><p>产地直采 · 一物一码 · 助农到家</p></div></div>
+          <p style="margin:0;line-height:1.7;color:var(--muted);">长白优选聚焦吉林省白山市靖宇县天麻产业，连接合作社、农户、产地仓与消费者，让更多长白山天麻走向城市餐桌。</p>
+        `),
+        points: () => modalShell("积分商城", `
+          <div class="member-card"><h2>长白豆 ${formatNumber(state.memberPoints)}</h2><p>可兑换优惠券、食谱课和溯源报告下载权益。</p></div>
+          <div class="two-col">${[["¥10 优惠券", 1000], ["溯源报告下载", 600], ["直播优先抢购", 800], ["食谱课程", 500]].map(item => `<div class="mini-card"><b>${item[0]}</b>${item[1]} 长白豆<br><button class="pill-btn" style="margin-top:8px;" data-action="redeem" data-points="${item[1]}" data-name="${item[0]}">兑换</button></div>`).join("")}</div>
+        `),
+        address: () => modalShell("地址管理", `
+          <div class="cart-item"><div><b>山野食养家</b><div style="color:var(--muted);font-size:12px;margin-top:4px;">吉林省白山市靖宇县示例地址 · 138****2026</div></div><button class="pill-btn" data-action="address-edit">编辑</button></div>
+          <button class="primary-btn" data-action="address-add">新增地址</button>
+        `),
+
+        "ai-pairing": () => modalShell("AI 智能搭配", `
+          <div class="certificate-card"><h3>根据场景推荐</h3><p style="margin:0;color:var(--muted);line-height:1.6;">已按“${state.currentScene}”生成一套食养搭配，适合日常家庭使用。</p></div>
+          <div class="two-col">
+            <div class="mini-card"><b>主推商品</b>长白山干天麻 250g<br><button class="pill-btn" style="margin-top:8px;" data-action="open-product" data-id="1">查看商品</button></div>
+            <div class="mini-card"><b>搭配食材</b>土鸡、菌菇、姜片、红枣</div>
+            <div class="mini-card"><b>推荐做法</b>小火慢炖 90 分钟，汤味更清润。</div>
+            <div class="mini-card"><b>预算预估</b>本次搭配约 ¥128 起</div>
+          </div>
+          <button class="primary-btn" data-action="add-cart" data-id="1">一键加入购物车</button>
+        `),
+        "team-buy": () => modalShell("拼团助农", `
+          <div class="shop-banner"><div><h3>3 人成团 · 鲜天麻礼盒</h3><p>成团价 ¥89，未成团自动保留普通优惠。</p></div><button class="primary-btn" data-action="buy-live">参与拼团</button></div>
+          <div class="timeline">
+            ${["选择商品", "邀请亲友", "成团下单", "产地直发"].map((text, i) => `<div class="timeline-item"><span class="timeline-icon">${i + 1}</span><div><b>${text}</b><p style="margin:3px 0 0;color:var(--muted);font-size:13px;">拼团流程已打通，可继续进入确认订单。</p></div></div>`).join("")}
+          </div>
+        `),
+        weather: () => modalShell("产地天气", `
+          <div class="member-card"><h2>靖宇县 · 适宜采收</h2><p>今日多云，山地湿度适中，产地仓正常发货。</p><div class="progress"><i style="width:86%;"></i></div><p>采收指数 86 / 100</p></div>
+          <div class="two-col"><div class="mini-card"><b>温度</b>18℃ - 25℃</div><div class="mini-card"><b>湿度</b>72%</div><div class="mini-card"><b>发货</b>18:00 前截单</div><div class="mini-card"><b>冷链</b>鲜天麻优先发出</div></div>
+        `),
+        "gift-custom": () => modalShell("礼盒定制", `
+          <input class="input" value="送给长辈的健康心意" aria-label="贺卡文案">
+          <div class="two-col"><button class="ghost-btn active" data-action="gift-style" data-style="山野绿">山野绿</button><button class="ghost-btn" data-action="gift-style" data-style="乌蒙金">乌蒙金</button><button class="ghost-btn" data-action="gift-style" data-style="企业定制">企业定制</button><button class="ghost-btn" data-action="gift-style" data-style="节日款">节日款</button></div>
+          <div class="mini-card"><b>当前方案</b>500g 礼盒 + 溯源卡 + 祝福贺卡 + 助农证书。</div>
+          <button class="primary-btn" data-action="open-product" data-id="4">查看礼盒商品</button>
+        `),
+        service: () => modalShell(payload.title || "服务详情", `
+          <div class="certificate-card"><h3>${payload.title || "安心服务"}</h3><p style="margin:0;color:var(--muted);line-height:1.6;">${payload.desc || "该服务已接入原型流程，可继续完成查询、筛选或联系客服。"}</p></div>
+          <div class="two-col"><button class="pill-btn" data-action="customer">咨询客服</button><button class="pill-btn" data-action="tab" data-tab="shop">去选商品</button></div>
+        `),
+        "guide-result": () => modalShell(payload.title || "智能导购", `
+          <div class="certificate-card"><h3>${payload.title || "为你推荐"}</h3><p style="margin:0;color:var(--muted);line-height:1.6;">${payload.desc || "已根据当前场景匹配商品和服务。"}</p></div>
+          <div class="product-list">${payload.productIds.map(id => shopProduct(productById(id))).join("")}</div>
+        `),
+        "trace-download": () => modalShell("溯源报告下载", `
+          <div class="report-card"><h2 style="margin:0 0 12px;">报告包已生成</h2><div class="info-list"><div class="info-line"><b>批次</b><span>CBSTM-2026-0918</span></div><div class="info-line"><b>内容</b><span>产地信息、时间轴、检测报告、物流凭证</span></div><div class="info-line"><b>状态</b><span>可下载 / 可分享</span></div></div></div>
+          <button class="primary-btn" data-action="report">预览检测报告</button>
+        `),
+        "share-trace": () => modalShell("分享溯源", `
+          <div class="certificate">${qrMarkup("tiny")}<h2>长白山天麻溯源卡</h2><p>批次 CBSTM-2026-0918</p><p>产地：吉林省白山市靖宇县</p><div class="seal">可分享</div></div>
+          <button class="primary-btn" data-action="customer-reply" data-msg="分享溯源卡">复制分享文案</button>
+        `, "center"),
+        "compare-batch": () => modalShell("批次对比", `
+          <div class="two-col"><div class="mini-card"><b>CBSTM-2026-0918</b>干天麻 250g<br>检测合格<br>产地仓已发</div><div class="mini-card"><b>CBSTM-2026-0920</b>鲜天麻 1kg<br>检测合格<br>冷链发货</div></div>
+          <button class="primary-btn" data-action="trace-full">查看当前批次详情</button>
+        `),
+        "live-calendar": () => modalShell("直播日历", `
+          ${["今天 20:00 村支书带你看基地", "明天 19:30 天麻炖鸡教学", "周五 20:30 专家讲堂", "周日 10:00 产地仓发货实拍"].map(item => `<button class="article-card" data-action="live-room" data-title="${item}"><span class="article-thumb"></span><span><h3>${item}</h3><p>点击进入或预约直播</p></span></button>`).join("")}
+        `),
+        "live-ask": () => modalShell("连麦提问", `
+          <input class="input" id="liveQuestion" placeholder="输入想问主播的问题" value="鲜天麻和干天麻怎么选？">
+          <button class="primary-btn" data-action="live-question-submit">提交问题</button>
+          <div class="mini-card"><b>热门问题</b>如何保存鲜天麻？适合煲什么汤？企业采购支持开发票吗？</div>
+        `),
+        lottery: () => modalShell("直播抽奖", `
+          <div class="member-card"><h2>助农直播抽奖</h2><p>奖品：¥20 直播券、溯源报告下载权益、鲜天麻试吃装。</p></div>
+          <button class="primary-btn breathe" data-action="lottery-draw">立即抽奖</button>
+        `),
+        replay: () => modalShell("预约回放", `
+          ${["基地采挖实录", "天麻炖鸡教学", "产地仓分拣发货", "专家讲解挑选技巧"].map(item => `<button class="article-card" data-action="customer-reply" data-msg="预约回放：${item}"><span class="article-thumb"></span><span><h3>${item}</h3><p>点击预约，开播后可在我的页面查看。</p></span></button>`).join("")}
+        `),
+        filter: () => modalShell("筛选", `
+          <b>商品服务</b>
+          <div class="tag-row">${["产地直采", "一物一码", "冷链发货", "礼盒包装", "企业采购", "助农证书"].map(item => `<button class="pill-btn" data-action="filter-option" data-filter="${item}">${item}</button>`).join("")}</div>
+          <b>价格区间</b>
+          <div class="two-col"><button class="ghost-btn" data-action="filter-option" data-filter="¥50 以下">¥50 以下</button><button class="ghost-btn" data-action="filter-option" data-filter="¥50-100">¥50-100</button><button class="ghost-btn" data-action="filter-option" data-filter="¥100-200">¥100-200</button><button class="ghost-btn" data-action="filter-option" data-filter="¥200 以上">¥200 以上</button></div>
+        `),
+        "trace-history": () => modalShell("溯源历史", `
+          ${["CBSTM-2026-0918 长白山干天麻 250g", "CBSTM-2026-0920 鲜天麻礼盒 1kg", "CBSTM-2026-0923 天麻鸡汤料包"].map(item => `<button class="article-card" data-action="history-open"><span>${qrMarkup("tiny")}</span><span><h3>${item}</h3><p>点击查看完整溯源记录</p></span></button>`).join("")}
+        `)
+      };
+      (templates[type] || templates.search)();
+    }
+
+    function handleAction(action, target, event) {
+      switch (action) {
+        case "tab":
+          setTab(target.dataset.tab);
+          break;
+        case "scan":
+          openScanner();
+          break;
+        case "message":
+          showToast("暂无新消息");
+          break;
+        case "customer":
+          openModal("customer");
+          break;
+        case "search":
+          openModal("search");
+          break;
+        case "filter":
+          openModal("filter");
+          break;
+        case "cart":
+          openCart();
+          break;
+        case "trace-history":
+          openModal("trace-history");
+          break;
+        case "calendar":
+          openModal("live-calendar");
+          break;
+        case "remind":
+          state.reminderOn = true;
+          renderTopNav();
+          openModal("live-calendar");
+          showToast("已为你开启直播提醒");
+          break;
+        case "settings":
+          openModal("settings");
+          break;
+        case "close-modal":
+          closeModal();
+          break;
+        case "close-cart":
+          closeCart();
+          break;
+        case "close-scanner":
+          closeScanner();
+          break;
+        case "home-feature":
+          handleHomeFeature(target.dataset.feature);
+          break;
+        case "smart-feature":
+          handleSmartFeature(target.dataset.feature);
+          break;
+        case "service-card":
+          handleServiceCard(target.dataset.service);
+          break;
+        case "shop-guide":
+          handleShopGuide(target.dataset.guide);
+          break;
+        case "trace-tool":
+          handleTraceTool(target.dataset.tool);
+          break;
+        case "live-tool":
+          handleLiveTool(target.dataset.tool);
+          break;
+        case "coupon":
+          openModal("coupon");
+          break;
+        case "open-product":
+          openDetail(target.dataset.id);
+          break;
+        case "favorite":
+          state.favorites[target.dataset.id] = !state.favorites[target.dataset.id];
+          updateFavoriteButtons(target.dataset.id);
+          showToast(state.favorites[target.dataset.id] ? "已收藏" : "已取消收藏");
+          break;
+        case "add-cart":
+          addToCart(target.dataset.id);
+          flyToCart(target);
+          showToast("已加入购物车");
+          break;
+        case "live-room":
+          openModal("live", { title: target.dataset.title });
+          break;
+        case "recipe-detail":
+          openModal("recipe");
+          showToast(`已打开：${target.dataset.title}`);
+          break;
+        case "scene":
+          state.currentScene = target.dataset.scene;
+          render();
+          showToast(`已选择：${state.currentScene}`);
+          break;
+        case "category":
+          state.currentCategory = target.dataset.category;
+          render();
+          showToast(`已切换分类：${state.currentCategory}`);
+          break;
+        case "shop-subsidy":
+          state.coupons.shopSubsidy = true;
+          target.textContent = "已领取";
+          showToast("已领取助农补贴");
+          break;
+        case "sort":
+          if (target.dataset.sort === "价格" && state.currentSort === "价格") state.priceAsc = !state.priceAsc;
+          state.currentSort = target.dataset.sort;
+          render();
+          showToast(`已按 ${state.currentSort} 排序`);
+          break;
+        case "back-detail":
+          backFromDetail();
+          break;
+        case "share":
+          showToast("分享海报已生成");
+          break;
+        case "slide-dot":
+          state.detailSlide = Number(target.dataset.index);
+          updateCarousel();
+          break;
+        case "claim-coupon":
+          state.coupons[target.dataset.coupon] = true;
+          target.textContent = "已领取";
+          target.classList.add("claimed");
+          showToast("优惠券已领取");
+          break;
+        case "spec":
+          state.selectedSpec = target.dataset.spec;
+          renderDetail();
+          showToast(`已选择：${state.selectedSpec}`);
+          break;
+        case "detail-qty":
+          if (target.dataset.type === "minus" && state.detailQty <= 1) {
+            showToast("数量不能低于 1");
+          } else if (target.dataset.type === "plus" && state.detailQty >= 99) {
+            showToast("数量不能高于 99");
+          } else {
+            state.detailQty += target.dataset.type === "plus" ? 1 : -1;
+            renderDetail();
+          }
+          break;
+        case "farmer-modal":
+          openModal("farmer");
+          break;
+        case "trace-full":
+          openModal("trace-full");
+          break;
+        case "report":
+          openModal("report");
+          break;
+        case "add-cart-detail":
+          addToCart(state.currentProductId, state.detailQty, state.selectedSpec);
+          flyToCart(target);
+          showToast("已加入购物车");
+          break;
+        case "buy-now":
+          openOrder("detail");
+          break;
+        case "fill-batch":
+          state.traceInput = "CBSTM-2026-0918";
+          render();
+          showToast("已填入示例批次号");
+          break;
+        case "query-batch":
+          if (!state.traceInput.trim()) showToast("请输入批次号");
+          else openModal("trace-full");
+          break;
+        case "map-point":
+          openModal("trace-full");
+          break;
+        case "farmer-like":
+          state.farmerLikes += 1;
+          const likeNode = document.getElementById("farmerLike");
+          if (likeNode) likeNode.textContent = state.farmerLikes;
+          const heart = document.createElement("span");
+          heart.className = "float-heart";
+          heart.textContent = "♥";
+          target.closest(".like-wrap").appendChild(heart);
+          setTimeout(() => heart.remove(), 820);
+          break;
+        case "certificate":
+          openModal("certificate");
+          break;
+        case "live-filter":
+          state.selectedLiveFilter = target.dataset.filter;
+          render();
+          showToast(`已选择：${state.selectedLiveFilter}`);
+          break;
+        case "buy-live":
+          openOrder("live");
+          break;
+        case "benefit":
+          openModal("service", { title: target.dataset.name, desc: `${target.dataset.name}权益已启用，可在下单、直播或溯源流程中使用。` });
+          break;
+        case "order-entry":
+          openModal("service", { title: `${target.dataset.name}订单`, desc: "这里展示订单列表、物流状态、售后入口和再次购买按钮。" });
+          break;
+        case "tool":
+          handleTool(target.dataset.tool);
+          break;
+        case "cart-remove":
+          state.cart.splice(Number(target.dataset.index), 1);
+          renderCartDrawer();
+          updateCartBadges();
+          showToast("已删除商品");
+          break;
+        case "cart-qty":
+          updateCartQty(Number(target.dataset.index), target.dataset.type);
+          break;
+        case "cart-clear":
+          state.cart = [];
+          renderCartDrawer();
+          updateCartBadges();
+          showToast("购物车已清空");
+          break;
+        case "checkout-cart":
+          openOrder("cart");
+          break;
+        case "go-shop":
+          closeCart();
+          setTab("shop");
+          break;
+        case "submit-order":
+          closeModal();
+          state.cart = [];
+          updateCartBadges();
+          if (cartDrawer.classList.contains("active")) renderCartDrawer();
+          showToast("订单提交成功");
+          setTimeout(() => openModal("certificate"), 650);
+          break;
+        case "hot-search":
+          const input = document.getElementById("modalSearchInput");
+          if (input) input.value = target.dataset.word;
+          showToast(`正在搜索：${target.dataset.word}`);
+          break;
+        case "search-submit":
+          const keyword = document.getElementById("modalSearchInput")?.value.trim();
+          showToast(keyword ? `正在搜索：${keyword}` : "请输入搜索关键词");
+          break;
+        case "customer-reply":
+          showToast(`客服已收到：${target.dataset.msg}`);
+          break;
+        case "setting-item":
+          openModal("service", { title: target.dataset.name, desc: "该设置项已打开，可继续模拟查看通知、隐私、收货偏好等配置。" });
+          break;
+        case "redeem":
+          redeemPoints(target);
+          break;
+        case "address-edit":
+          showToast("地址编辑已打开");
+          break;
+        case "address-add":
+          showToast("新增地址表单已打开");
+          break;
+        case "filter-option":
+          state.shopFilter = target.dataset.filter;
+          closeModal();
+          setTab("shop", false);
+          showToast(`已筛选：${state.shopFilter}`);
+          break;
+        case "history-open":
+          openModal("trace-full");
+          break;
+        case "gift-style":
+          document.querySelectorAll('[data-action="gift-style"]').forEach(btn => btn.classList.remove("active"));
+          target.classList.add("active");
+          showToast(`已选择：${target.dataset.style}`);
+          break;
+        case "live-question-submit":
+          showToast("问题已提交给主播");
+          break;
+        case "lottery-draw":
+          state.coupons.live20 = true;
+          target.textContent = "已中奖：¥20 直播券";
+          target.classList.remove("breathe");
+          showToast("恭喜获得 ¥20 直播券");
+          break;
+        default:
+          showToast("功能已响应");
+      }
+    }
+
+
+    function handleSmartFeature(feature) {
+      const actions = {
+        "ai-pairing": () => openModal("ai-pairing"),
+        "team-buy": () => openModal("team-buy"),
+        weather: () => openModal("weather"),
+        "gift-custom": () => openModal("gift-custom")
+      };
+      actions[feature]?.();
+    }
+
+    function handleServiceCard(service) {
+      const data = {
+        "ship-time": ["预计发货", "今日 18:00 前付款预计当天从产地仓发出，鲜天麻优先冷链。"],
+        quote: ["企业报价", "可按采购数量生成预算单，并支持企业团购、发票和收货地址批量导入。"],
+        "gift-card": ["礼盒贺卡", "可选择节日贺卡、长辈祝福和企业定制文案，随礼盒一起发出。"],
+        "after-sale": ["售后承诺", "支持破损补寄、物流异常跟进和客服协助处理。"]
+      };
+      const [title, desc] = data[service] || ["安心服务", "服务详情已打开。"];
+      openModal("service", { title, desc });
+    }
+
+    function handleShopGuide(guide) {
+      if (guide === "restock") {
+        state.reminderOn = !state.reminderOn;
+        render();
+        showToast(state.reminderOn ? "已开启补货提醒" : "已关闭补货提醒");
+        return;
+      }
+      const data = {
+        elder: { title: "给长辈买", desc: "优先推荐礼盒、切片和可溯源商品，方便送礼和日常煲汤。", productIds: [4, 1, 7] },
+        soup: { title: "家庭煲汤", desc: "优先推荐汤包、鲜天麻和家庭装，适合周末慢炖。", productIds: [5, 2, 8] },
+        enterprise: { title: "企业采购", desc: "推荐企业团购礼盒，并支持报价、开票和助农证书。", productIds: [7, 4, 6] }
+      };
+      openModal("guide-result", data[guide] || data.elder);
+    }
+
+    function handleTraceTool(tool) {
+      const actions = {
+        "download-report": () => openModal("trace-download"),
+        "share-trace": () => openModal("share-trace"),
+        "subscribe-logistics": () => {
+          state.logisticsSub = !state.logisticsSub;
+          showToast(state.logisticsSub ? "已订阅物流动态" : "已取消物流订阅");
+          openModal("service", { title: "物流订阅", desc: state.logisticsSub ? "后续发货、揽收、运输、签收节点都会在消息中心展示。" : "物流订阅已关闭，可再次点击开启。" });
+        },
+        "compare-batch": () => openModal("compare-batch")
+      };
+      actions[tool]?.();
+    }
+
+    function handleLiveTool(tool) {
+      const actions = {
+        ask: () => openModal("live-ask"),
+        lottery: () => openModal("lottery"),
+        replay: () => openModal("replay"),
+        "live-remind": () => {
+          state.reminderOn = !state.reminderOn;
+          render();
+          showToast(state.reminderOn ? "已开启开播提醒" : "已关闭开播提醒");
+        }
+      };
+      actions[tool]?.();
+    }
+
+    function handleHomeFeature(feature) {
+      const actions = {
+        direct: () => {
+          state.shopFilter = "产地直采";
+          setTab("shop", false);
+          showToast("已筛选：产地直采");
+        },
+        seckill: () => openModal("seckill"),
+        "live-tab": () => setTab("live"),
+        scan: () => openScanner(),
+        recipe: () => openModal("recipe"),
+        health: () => openModal("health"),
+        group: () => openModal("group"),
+        farmer: () => openModal("farmer")
+      };
+      actions[feature]?.();
+    }
+
+    function handleTool(tool) {
+      const map = {
+        coupon: "coupon",
+        points: "points",
+        address: "address",
+        customer: "customer",
+        group: "group",
+        brand: "brand",
+        settings: "settings"
+      };
+      openModal(map[tool] || "settings");
+    }
+
+    function updateCartQty(index, type) {
+      const item = state.cart[index];
+      if (!item) return;
+      if (type === "minus" && item.qty <= 1) {
+        showToast("数量不能低于 1");
+        return;
+      }
+      if (type === "plus" && item.qty >= 99) {
+        showToast("数量不能高于 99");
+        return;
+      }
+      item.qty += type === "plus" ? 1 : -1;
+      renderCartDrawer();
+      updateCartBadges();
+    }
+
+    function redeemPoints(target) {
+      const cost = Number(target.dataset.points);
+      if (state.memberPoints < cost) {
+        showToast("长白豆不足");
+        return;
+      }
+      state.memberPoints -= cost;
+      renderTopNav();
+      if (state.currentTab === "mine" && state.mode === "tab") renderTab();
+      openModal("points");
+      showToast(`已兑换：${target.dataset.name}`);
+    }
+
+    app.addEventListener("click", event => {
+      const actionTarget = event.target.closest("[data-action]");
+      if (actionTarget) {
+        event.preventDefault();
+        event.stopPropagation();
+        handleAction(actionTarget.dataset.action, actionTarget, event);
+        return;
+      }
+      if (event.target === modalLayer) closeModal();
+      if (event.target === cartDrawer) closeCart();
+      if (event.target === scannerLayer) closeScanner();
+    });
+
+    app.addEventListener("input", event => {
+      if (event.target.id === "traceInput") state.traceInput = event.target.value;
+    });
+
+    setInterval(() => {
+      state.liveCountdown = Math.max(0, state.liveCountdown - 1);
+      document.querySelectorAll("[data-countdown]").forEach(node => {
+        node.textContent = formatCountdown(state.liveCountdown);
+      });
+    }, 1000);
+
+    render();
+  </script>
+</body>
+</html>
